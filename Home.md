@@ -1,4 +1,13 @@
 # 읽은 논문 정리
+
+
+## 2024
+
+[p*** Tuning .pdf](https://github.com/Songwooseok123/Study_Space/files/14874295/p--tuning.pdf)
+  - P-Tuning(AI-OPEN 2021)
+  - Prefix-Tuning(ACL 2021)
+  - Prompt-Tuning(EMNLP 2021)
+
 ## 2023
 - [[BERT MEETS RELATIONAL DB: LEARNING DEEP CONTEXTUAL REPRESENTATIONS OF RELATIONAL DATABASES]]
 - [[Dynamic-DeepHit: A Deep Learning Approach for Dynamic Survival Analysis With Competing Risks Based on Longitudinal Data]]
