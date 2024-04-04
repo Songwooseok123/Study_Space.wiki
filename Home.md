@@ -24,6 +24,8 @@
 - [[BIBM 의료 CTG]]
 
 ## 2021~2022
+- [[Interpretable Deep Learning: Interpretation, Interpretability, Trustworthiness, and Beyond]]
+
 - [Incremental Learning of Object Detectors without Catastrophic Forgetting.pptx](https://github.com/Songwooseok123/Study_Space/files/14874440/Incremental.Learning.of.Object.Detectors.without.Catastrophic.Forgetting.pptx)
 - [Particular object retrieval with integral max-pooling of CNN수정본.pdf](https://github.com/Songwooseok123/Study_Space/files/14874443/Particular.object.retrieval.with.integral.max-pooling.of.CNN.pdf)
 - [skyline operator 송우석 세미나.pptx](https://github.com/Songwooseok123/Study_Space/files/14874449/skyline.operator.pptx)
