@@ -14,10 +14,25 @@
 - [[A Survey on Machine Reading Comprehension: Tasks, Evaluation Metrics and Benchmark Datasets]]
 - [[Controllable Text Generation using Transformer based Pre trained Language Models]]
 - [[BERT MEETS RELATIONAL DB: LEARNING DEEP CONTEXTUAL REPRESENTATIONS OF RELATIONAL DATABASES]]
+- [layer normarlization.pdf](https://github.com/Songwooseok123/Study_Space/files/14874418/layer.normarlization.pdf)
+- [online bagging and boosting.pdf](https://github.com/Songwooseok123/Study_Space/files/14874434/online.bag.pdf)
+
 - [[Dynamic-DeepHit: A Deep Learning Approach for Dynamic Survival Analysis With Competing Risks Based on Longitudinal Data]]
 - [[plug and play language models: A SIMPLE APPROACH TO CONTROLLED TEXT GENERATION]] 
 - [lgbfs method.pdf](https://github.com/Songwooseok123/Study_Space/files/14874375/lgbfs.method.pdf)
 - [[Controlled Text Generation with Natural Language Instructions]]
 - [[BIBM 의료 CTG]]
+
+## 2021~2022
+- [Incremental Learning of Object Detectors without Catastrophic Forgetting.pptx](https://github.com/Songwooseok123/Study_Space/files/14874440/Incremental.Learning.of.Object.Detectors.without.Catastrophic.Forgetting.pptx)
+- [Particular object retrieval with integral max-pooling of CNN수정본.pdf](https://github.com/Songwooseok123/Study_Space/files/14874443/Particular.object.retrieval.with.integral.max-pooling.of.CNN.pdf)
+- [skyline operator 송우석 세미나.pptx](https://github.com/Songwooseok123/Study_Space/files/14874449/skyline.operator.pptx)
+- [Chest Radiopraph interpretation with Deep learning models 2.docx](https://github.com/Songwooseok123/Study_Space/files/14874457/Chest.Radiopraph.interpretation.with.Deep.learning.models.2.docx)
+- [LASSO Regression_송우석.pdf](https://github.com/Songwooseok123/Study_Space/files/14874469/LASSO.Regression_.pdf)
+
+
+
+
+
 
 
