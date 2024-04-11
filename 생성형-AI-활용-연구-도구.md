@@ -1,0 +1,10 @@
+- chat gpt : 4는 유료인데 bing검색들어감
+    - open ai에서 만듬
+- bard
+    - 구글 ai에서 만듬
+- 뤼튼 : 무료로 gpt4기반 됨
+    - open ai에서 만듬
+- gitmind 짱 좋네
+    - 마인드맵
+- 논문 탐색 및 분석 타입셋
+    - [[https://typeset.io/search?q=언어+모델의+텍스트+생성+제어&publication_type=journal-article](https://typeset.io/search?q=%EC%96%B8%EC%96%B4+%EB%AA%A8%EB%8D%B8%EC%9D%98+%ED%85%8D%EC%8A%A4%ED%8A%B8+%EC%83%9D%EC%84%B1+%EC%A0%9C%EC%96%B4&publication_type=journal-article)](https://typeset.io/search?q=%EC%96%B8%EC%96%B4+%EB%AA%A8%EB%8D%B8%EC%9D%98+%ED%85%8D%EC%8A%A4%ED%8A%B8+%EC%83%9D%EC%84%B1+%EC%A0%9C%EC%96%B4&publication_type=journal-article)
