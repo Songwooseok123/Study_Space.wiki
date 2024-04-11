@@ -1,3 +1,4 @@
+### 생성형 AI 활용 연구 도구
 - chat gpt : 4는 유료인데 bing검색들어감
     - open ai에서 만듬
 - bard
