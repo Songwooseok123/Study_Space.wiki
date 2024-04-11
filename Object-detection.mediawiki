@@ -1,0 +1,33 @@
+=Object detection=
+==정의==
+*다수의 사물 존재하는 상황에서 각 사물의 위치와 클래스를 찾는 작업.
+*classfication + Localization(with bounding box)
+==종류==
+![image](https://github.com/Songwooseok123/Study_Space/assets/80091008/a65448dd-22b6-478f-822d-845415d7f816)
+
+*직선 기준 위쪽이 2-stage, 밑에가 1-stage임.
+===1-stage detector===
+image-> feature extractor-> classification,regression 
+*위치를 찾는 문제와 분류 문제를 한번에 해결한다. 속도는 더 빠르지만 정확도는 낮다.
+*ex) 
+**YOLO
+**[[SSD]]
+
+===2-stage detector===
+*image-> 1.region proposals-> 2(feature extractor-> classification, regression)
+![image](https://github.com/Songwooseok123/Study_Space/assets/80091008/2c075eca-ec7b-45aa-8d97-fbad654b8322)
+
+*ex) [[R-CNN,Fast R-CNN,Faster R-CNN]]
+
+===트렌트===
+RCNN계열의 모델들은 일정 수준의 정확성은 있으나 실제 적용하기에 신속성이 떨어짐 -> 어느정도 정확성, 신속성 가지는 YOLO나 SSD
+
+==정확도 측정 방법==
+===Average Precision===
+-밑에 빨간색 그래프의 밑에 부분 넓이임.
+
+![image](https://github.com/Songwooseok123/Study_Space/assets/80091008/888b0443-e78a-4d66-af1e-60070d13172a)
+
+*Mean Average Precision:모든 class에 대한 AP 평균 
+
+====[[Precision & Recall]]====
