@@ -33,6 +33,7 @@
 - [Chest Radiopraph interpretation with Deep learning models 2.docx](https://github.com/Songwooseok123/Study_Space/files/14874457/Chest.Radiopraph.interpretation.with.Deep.learning.models.2.docx)
 - [LASSO Regression_송우석.pdf](https://github.com/Songwooseok123/Study_Space/files/14874469/LASSO.Regression_.pdf)
 
+- [[Object detection]]
 
 
 
