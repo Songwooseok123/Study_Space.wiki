@@ -1,4 +1,4 @@
-### 생성형 AI 활용 연구 도구
+#### 생성형 AI 활용 연구 도구
 - chat gpt : 4는 유료인데 bing검색들어감
     - open ai에서 만듬
 - bard
@@ -10,7 +10,7 @@
 - 논문 탐색 및 분석 타입셋
     - [[https://typeset.io/search?q=언어+모델의+텍스트+생성+제어&publication_type=journal-article](https://typeset.io/search?q=%EC%96%B8%EC%96%B4+%EB%AA%A8%EB%8D%B8%EC%9D%98+%ED%85%8D%EC%8A%A4%ED%8A%B8+%EC%83%9D%EC%84%B1+%EC%A0%9C%EC%96%B4&publication_type=journal-article)](https://typeset.io/search?q=%EC%96%B8%EC%96%B4+%EB%AA%A8%EB%8D%B8%EC%9D%98+%ED%85%8D%EC%8A%A4%ED%8A%B8+%EC%83%9D%EC%84%B1+%EC%A0%9C%EC%96%B4&publication_type=journal-article)
 
-### 이슈  
+#### 사이버 보안 이슈  
 - 출처 : https://enterprise.kt.com/bt/P_BT_TI_VW_001.do?bbsId=2420&bbsTP=A
 
 챗GPT의 등장과 함께 생성형AI 기술이 각광을 받고 있지만, 한편으로 보안 전문가들은 이러한 기술을 악용한 소스코드 취약점 공격 코드 생성, 로그인 툴 작성, 웹 침투, 변종 악성코드 작성, 피싱 이메일 작성 등 새로운 사이버공격의 출현을 경고하고 있습니다. 더 나아가 딥페이크 기술을 이용한 영상이나 보이스 피싱 작성을 누구나 할 수 있는 시대가 되면서, 좀 더 넓은 범위의 사이버보안을 위한 제품 개발이 필요한 때입니다.
@@ -19,3 +19,16 @@
 
 향상된 이메일 보안을 위한 AI의 도입은 거스를 수 없는 흐름입니다. 특히 나날이 발전하는 AI 기술은 자칫 사이버 공격의 급격한 활성화와 해킹의 저변 확대를 불러올 우려가 있는데요. 그렇기 때문에 앞으로는 보안 및 AI 전문가들이 협업하여 더욱 정교한 AI 기반 사이버보안 기술을 개발하여 대비해야 하며, 기업에서도 비즈니스의 성격과 조직의 규모 등을 고려해 적합한 사이버 보안 솔루션을 채택해 적극적으로 활용할 필요가 있습니다.
 
+#### furiosa
+
+- furiosa : chat gpt를 위한 반도체 ai
+    
+    생성 llm ai 사용할 수록 inference 비용 부담 증가
+    
+    - gpu 고전력 구조 :
+        - 수천개의 thread를 사용하여 dram latency를 감주고, 높은 throughput달성
+        - on-chip cache 보다 computation 리소스 집적
+    - llm infernece을 위한 고성능 ai 반도체 요건
+        - 사용자 요구 성능
+            - gpt3급
+            - 50token/s 수준의 속도 성능
