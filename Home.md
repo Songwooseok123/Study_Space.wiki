@@ -1,24 +1,58 @@
-## AI 논문 정리 & 내가 만든 발표 자료 
+## AI 스터디 & 논문 정리 & 내가 만든 발표 자료 
 
-[[논문을 읽고 정리한 자료입니다]]
+### 2025
 
-## AI 스터디
+- [[PEFT LoRA 학습 시 랭크와 Alpha의 관계]] 
+- [[wandb을 활용한 학습 진행사항 확인]]
 
-[[PEFT LoRA 학습 시 랭크와 Alpha의 관계]]
+- [[GPU 병렬화 기법]]
 
-[[wandb을 활용한 학습 진행사항 확인]]
+- [[모델 Class 코드 내 헷갈렸던 init, super, 상속, optimizer 개념 적립]]
 
-[[GPU 병렬화 기법]]
+- [[Tokenizer 만들기]]
 
-[[모델 Class 코드 내 헷갈렸던 init, super, 상속, optimizer 개념 적립]]
+- [[llama 3 계열 모델 학습 시 발생했던 문제 해결]]
 
-[[Tokenizer 만들기]]
+### 2024
+- [내가 만든 llama2튜토리얼.pdf](https://github.com/Songwooseok123/Study_Space/files/14874398/llama2.pdf)
+- [p*** Tuning 정리한 자료.pdf](https://github.com/Songwooseok123/Study_Space/files/14874295/p--tuning.pdf)
+  - P-Tuning(AI-OPEN 2021)
+  - Prefix-Tuning(ACL 2021)
+  - Prompt-Tuning(EMNLP 2021)
+- [TIES-Merging: Resolving Interference When Merging Models](https://github.com/Songwooseok123/Study_Space/files/14874321/Ties.merging.pptx)
+- [Language-conditioned Learning for Robotic](https://ebony-warbler-9ba.notion.site/Language-conditioned-Learning-for-Robotic-Manipulation-A-Survey-6516f4af364b444abce8e2cf87c8a6b1?pvs=4)
+- [[On the Generation of Medical Dialogs for COVID-19]]
+- [[GPT 학습 중 Issue 기록]]
+- [[Adversarial Attacks on Medical Images via Distortion of Feature Distribution]]
+- [LLM 해석(Explainability) 연구](https://ebony-warbler-9ba.notion.site/LLM-Explainability-921a949cd7e14b1c9b8286d97a67bb7e?pvs=4)
 
-[[llama 3 계열 모델 학습 시 발생했던 문제 해결]]
+### 2023
+- [[A Survey on Machine Reading Comprehension: Tasks, Evaluation Metrics and Benchmark Datasets]]
+- [[Controllable Text Generation using Transformer based Pre trained Language Models]]
+- [[BERT MEETS RELATIONAL DB: LEARNING DEEP CONTEXTUAL REPRESENTATIONS OF RELATIONAL DATABASES]]
+- [layer normarlization.pdf](https://github.com/Songwooseok123/Study_Space/files/14874418/layer.normarlization.pdf)
+- [online bagging and boosting.pdf](https://github.com/Songwooseok123/Study_Space/files/14874434/online.bag.pdf)
 
-[[딥러닝 기초]]
+- [[Dynamic-DeepHit: A Deep Learning Approach for Dynamic Survival Analysis With Competing Risks Based on Longitudinal Data]]
+- [[plug and play language models: A SIMPLE APPROACH TO CONTROLLED TEXT GENERATION]] 
+- [lgbfs method.pdf](https://github.com/Songwooseok123/Study_Space/files/14874375/lgbfs.method.pdf)
+- [[Controlled Text Generation with Natural Language Instructions]]
+- [[BIBM 의료 CTG]]
 
-[[생성형 AI 활용 연구 이슈]]
+### 2021~2022
+- [[Interpretable Deep Learning: Interpretation, Interpretability, Trustworthiness, and Beyond]]
+
+- [Incremental Learning of Object Detectors without Catastrophic Forgetting.pptx](https://github.com/Songwooseok123/Study_Space/files/14874440/Incremental.Learning.of.Object.Detectors.without.Catastrophic.Forgetting.pptx)
+- [Particular object retrieval with integral max-pooling of CNN수정본.pdf](https://github.com/Songwooseok123/Study_Space/files/14874443/Particular.object.retrieval.with.integral.max-pooling.of.CNN.pdf)
+- [skyline operator 송우석 세미나.pptx](https://github.com/Songwooseok123/Study_Space/files/14874449/skyline.operator.pptx)
+- [Chest Radiopraph interpretation with Deep learning models 2.docx](https://github.com/Songwooseok123/Study_Space/files/14874457/Chest.Radiopraph.interpretation.with.Deep.learning.models.2.docx)
+- [LASSO Regression_송우석.pdf](https://github.com/Songwooseok123/Study_Space/files/14874469/LASSO.Regression_.pdf)
+
+- [[Object detection]]
+
+- [[딥러닝 기초]]
+
+- [[생성형 AI 활용 연구 이슈]]
 
 ## 기타
 
