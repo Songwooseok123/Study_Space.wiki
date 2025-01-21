@@ -12,6 +12,7 @@
 - [[Tokenizer 만들기]]
 
 - [[llama 3 계열 모델 학습 시 발생했던 문제 해결]]
+- [[directory에 폴더 만들어서 list 저장하기]]
 
 ### 2024
 - [내가 만든 llama2튜토리얼.pdf](https://github.com/Songwooseok123/Study_Space/files/14874398/llama2.pdf)
