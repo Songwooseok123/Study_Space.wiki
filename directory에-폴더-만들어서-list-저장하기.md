@@ -6,3 +6,10 @@ with open('result'+"/responses_before_train.pkl","wb") as f:
     pickle.dump(responses, f)
 ```
 
+불러오기
+```
+import pickle
+
+with open('result'+"/responses_before_train.pkl","rb") as f:
+    list_ex_load = pickle.load(f)
+```
