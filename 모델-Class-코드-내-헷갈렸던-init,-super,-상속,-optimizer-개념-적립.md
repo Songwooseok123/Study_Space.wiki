@@ -61,7 +61,7 @@ class semiGPT(nn.Module):
             inputs = torch.cat((inputs, next_inputs), dim=1)
         return inputs
 
-model = semiGPT(ko_vocab_size).to(device)
+model = semiGPT(ko_vocab_size).to(device) # 여기서 model이 instance임 ("semiGPT 클래스로부터 만들어진 model 인스턴스"라고 표현함) 
 optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate)
 
 for step in range(max_iteration):
