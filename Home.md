@@ -15,6 +15,7 @@
 - [[directory에 폴더 만들어서 list 저장하기]]
 - [[Python의 타입 힌트]]
 - [[자료구조]]
+- [[github 기존 repo에 파일이나 폴더 업로드 하는 방법]]
 
 ### 2024
 - [내가 만든 llama2튜토리얼.pdf](https://github.com/Songwooseok123/Study_Space/files/14874398/llama2.pdf)
@@ -68,8 +69,6 @@
 [[연구실 GPU 사용중 'full disk 이슈']]
 
 [[서버 접속 시 WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!-ssh로 접속한 적 있는 ip가 known_hosts 코드에 저장 되어있음]]
-
-[[SQLD 시험준비]]
 
 [[컴공 기초]]
 
