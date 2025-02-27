@@ -40,7 +40,6 @@
 - [[Dynamic-DeepHit: A Deep Learning Approach for Dynamic Survival Analysis With Competing Risks Based on Longitudinal Data]]
 - [[plug and play language models: A SIMPLE APPROACH TO CONTROLLED TEXT GENERATION]] 
 - [lgbfs method.pdf](https://github.com/Songwooseok123/Study_Space/files/14874375/lgbfs.method.pdf)
-- [[Controlled Text Generation with Natural Language Instructions]]
 - [[BIBM 의료 CTG]]
 
 ### 2021~2022
