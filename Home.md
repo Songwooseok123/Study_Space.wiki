@@ -3,6 +3,7 @@
 ### 2025
 
 - [[PEFT LoRA 학습 시 랭크와 Alpha의 관계]] 
+- [LLM 분산학습 구현 마스터](https://github.com/Songwooseok123/llm-finetuning-)
 - [[wandb을 활용한 학습 진행사항 확인]]
 
 - [[GPU 병렬화 기법]]
