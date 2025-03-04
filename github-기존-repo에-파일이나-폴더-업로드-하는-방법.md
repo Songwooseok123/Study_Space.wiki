@@ -11,3 +11,8 @@ git commit -m "블라"
 git push origin main 
 ```
 실행하면 repository가 업데이트 됨
+
+### error: failed to push some refs to  해결
+원격 저장소와 로컬 저장소의 상태가 달라서 push가 되지 않는 것이므로 먼저 pull을 하고, push를 하면 된다!
+
+$ git pull
