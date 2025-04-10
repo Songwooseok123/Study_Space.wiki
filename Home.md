@@ -18,6 +18,7 @@
 - [[Python의 타입 힌트]]
 - [[자료구조]]
 - [[github 기존 repo에 파일이나 폴더 업로드 하는 방법]]
+- [추천시스템 스터디 예정](https://github.com/Songwooseok123/Study_Space/wiki/%EC%B6%94%EC%B2%9C%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%8A%A4%ED%84%B0%EB%94%94-%EC%98%88%EC%A0%95)
 
 ### 2024
 - [내가 만든 llama2튜토리얼.pdf](https://github.com/Songwooseok123/Study_Space/files/14874398/llama2.pdf)
