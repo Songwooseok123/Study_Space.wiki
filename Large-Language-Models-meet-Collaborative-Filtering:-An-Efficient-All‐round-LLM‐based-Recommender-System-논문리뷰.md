@@ -17,7 +17,7 @@
 - 자연어 생성까지 가능(예를 들어, 사용자의 선호 장르 예측)
 
 # 필요한 사전 지식
-- [Collaborative Filtering]
+- [Collaborative Filtering (CF)]https://github.com/Songwooseok123/Study_Space/wiki/%EC%B6%94%EC%B2%9C%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%8A%A4%ED%84%B0%EB%94%94-(%EC%98%88%EC%A0%95)
 
 # Introduction
 
