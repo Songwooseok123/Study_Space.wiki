@@ -2,7 +2,7 @@
 
 ### 2025
 
-- [Mixture-of-Agents Enhances Large Language Model Capabilities 논문리뷰](https://github.com/Songwooseok123/Study_Space/wiki/Mixture%E2%80%90of%E2%80%90Agents-Enhances-Large-Language-Model-Capabilities-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0)
+- [Large Language Models meet Collaborative Filtering: An Efficient All-round LLM-based Recommender System 논문리뷰](https://github.com/Songwooseok123/Study_Space/wiki/Large-Language-Models-meet-Collaborative-Filtering:-An-Efficient-All%E2%80%90round-LLM%E2%80%90based-Recommender-System-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0)
 - [[PEFT LoRA 학습 시 랭크와 Alpha의 관계]] 
 - [LLM 분산학습 구현 마스터](https://github.com/Songwooseok123/llm-finetuning-)
 - [[wandb을 활용한 학습 진행사항 확인]]
