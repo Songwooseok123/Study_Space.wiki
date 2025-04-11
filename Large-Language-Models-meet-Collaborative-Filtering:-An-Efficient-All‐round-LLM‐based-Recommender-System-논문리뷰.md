@@ -1,6 +1,6 @@
-**논문 제목:**: Large Language Models meet Collaborative Filtering: An Efficient All‐round LLM‐based Recommender System
-**학회 및 출판 정보:** KDD 2024/08 (ACM SIGKDD Conference on Knowledge Discovery and Data Mining)
-**저자:** Sein Kim, Hongseok Kang,...(카이스트/네이버)
+- **논문 제목:** Large Language Models meet Collaborative Filtering: An Efficient All‐round LLM‐based Recommender System
+- **학회 및 출판 정보:** KDD 2024/08 (ACM SIGKDD Conference on Knowledge Discovery and Data Mining)
+- **저자:** Sein Kim, Hongseok Kang,...(카이스트/네이버)
 -----------------------------------------------------------------------------------
 ![image](https://github.com/user-attachments/assets/14a33e1a-94fa-4457-b1e5-458a3676809c)
 
