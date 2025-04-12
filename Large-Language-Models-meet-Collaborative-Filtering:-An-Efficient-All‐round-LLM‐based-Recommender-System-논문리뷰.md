@@ -3,14 +3,19 @@
 - **저자:** Sein Kim, Hongseok Kang,...(카이스트/네이버)
 -----------------------------------------------------------------------------------
 
-# 1. 요약
+# 1. 연구 동기 및 요약 
 ![image](https://github.com/user-attachments/assets/a951caf1-c583-49c0-a68b-459273d89ca7)
 
 
 **이 논문은 기존 추천 시스템의 한계(cold/warm 시나리오에 대한 성능 저하)를 보완하기 위해 LLM을 활용한 새로운 추천 시스템, **"A-LLMRec"** 을 제안함.**
+![image](https://github.com/user-attachments/assets/a496e93b-44fe-42a5-a32a-4dca6b9bf666)
+
+
+Figure 1: Comparisons between collaborative filtering model (SASRec), modality-aware model (i.e., MoRec), and LLMbased model (i.e., TALLRec) under the cold/warm1 scenarios on Amazon Movies/Video Games dataset (Hit@1)2.
+
 - 협업 필터링(Collaborative Filtering RecSys) 기반 방법의 한계 
   - 콜드 스타트(cold start) 상황에서는 한계가 있다는 점
-- CF의 한계를 보완하기 위해 modality-aware 추천 시스템, llm 기반 추천시스템이 등장 
+- CF(Collaborative Filtering)의 한계를 보완하기 위해 modality-aware 추천 시스템, llm 기반 추천시스템이 등장 
   - 기존 CF에 비해서 cold 시나리오에 대한 효과는 좋았지만, Collaborative knowledge(사용자-상품 상호작용 정보)의 부족으로 warm 시나리오에 대한 성능은 안 좋음 
     - 즉, textual information에만 의존함, 따라서 Warm 시나리오에선 기존 CF보다 성능이 안 좋음  
 - **본 논문 제안 방법:**
@@ -35,7 +40,7 @@
 
 # 3. 문제 정의 
 ## Notations
-- **(𝑈, 𝐼, 𝒯, 𝑆) ∈ 𝒟**  
+- **(𝑈, 𝐼, 𝒯, S) ∈ 𝒟**  
   → historical user-item interaction dataset (사용자와 아이템의 과거 상호작용 데이터를 의미)
 
   - **𝑈**: 사용자 집합  
@@ -46,9 +51,9 @@
       → 아이템 i는 제목(tⁱ)과 설명(dⁱ)의 정보를 가진다.
 
   - **𝒯**: 아이템 제목(title) + 설명(description) 집합  
-  - **𝒮**: 아이템 시퀀스(sequence) 집합  
+  - **S**: 아이템 시퀀스(sequence) 집합  
     - Sᵘ: 한 사용자 u가 순서대로 클릭한 아이템들.
-    - **Sᵘ = (i₁ᵘ, i₂ᵘ, ..., iₖᵘ, ..., iₛᵘᵘ) ∈ 𝒮**  
+    - **Sᵘ = (i₁ᵘ, i₂ᵘ, ..., iₖᵘ, ..., iₛᵘᵘ) ∈ S**  
       → 사용자의 아이템 상호작용 시퀀스 (user u의 interaction 순서를 나타냄)
 
 
@@ -59,7 +64,7 @@
   → 아이템 임베딩 행렬 (Collaborative Filtering 기반 추천 시스템을 위한)
   - |I|는 전체 아이템 개수, d는 임베딩 차원 수.
 
-- **𝒮 = {S¹, S², ..., S<sup>|𝑈|</sup>}**  
+- **S = {SS¹, S², ..., S<sup>|𝑈|</sup>}**  
   → 모든 사용자의 interaction 시퀀스 집합
 
 - **S<sub>1:k</sub><sup>u</sup> = (i₁ᵘ, ..., iₖᵘ) ⊂ Sᵘ**  
@@ -68,11 +73,11 @@
 - **E<sub>1:k</sub><sup>u</sup> = (E<sub>i₁ᵘ</sub>, ..., E<sub>iₖᵘ</sub>) ∈ ℝ<sup>k×d</sup>**  
   → 위 시퀀스에 해당하는 아이템 임베딩 벡터들의 시퀀스
   - 각각의 아이템 i에 대해 임베딩 벡터 Eᵢ를 가져온 것.
-  - 이걸 입력으로 사용해서 다음 아이템을 예측할 수 있어.
+  - 이걸 CF의 입력으로 사용해서 다음 아이템을 예측
 
 ![image](https://github.com/user-attachments/assets/6cc13a18-966f-4534-b718-5c3501503b23)
 
-- 모든 사용자 u에 대해서 그 사용자의 시퀀스를 앞에서부터 한 칸씩 늘려가면서 , 다음 아이템 i_{k+1}이 나올 확률을 예측하고, 그 확률들을 곱해서 전체 확률을 최대화하는 것. 즉, 과거에 본 아이템들(S₁:k)을 보고, 다음 아이템(iₖ₊₁)을 예측하는 모델을 학습한다.
+- 모든 사용자 u에 대해서 그 사용자의 시퀀스를 앞에서부터 한 칸씩 늘려가면서 , 다음 아이템 i_{k+1}이 나올 확률을 예측하고, 그 확률들을 곱해서 전체 확률을 최대화하는 것. 즉, 과거에 본 아이템들(S₁:k)을 보고, 다음 아이템(iₖ₊₁)을 예측하는 모델을 학습한다.(위의 식의 값이 최대화가 되도록 Θ를 최적화 한다)
 - 모든 사용자 u에 대해, 주어진 k개까지의 시퀀스 \( S_{1:k}^u \)로부터 다음 아이템 \( i_{k+1}^u \)을 예측하는 확률을 최대화하는 것이 목표.
 - 모델 파라미터는 \( \theta \)로 표시됨.
 - 이는 sequence-aware 추천 시스템에서 흔히 사용되는 방식으로, 예측 정확도를 높이기 위해 과거 시퀀스를 고려함.
@@ -80,10 +85,12 @@
 
 
 # 4. Method
-## Stage 1 
+
+
+## Stage 1 : Align 단계
 <img src="https://github.com/user-attachments/assets/2ad177af-a8ec-4fd4-baf7-62967afb0163" width="400"/>
 
-- collaborative 정보와 texual 정보를 정렬 시키는 단계 
+- CF에서 나온 Item embeddings(Collaborative knowledge)과 그와 관련된 Textual knowledge를 align하는 단계
 - collaborative 정보가 담긴 아이템의 임베딩에 textual 정보를 주입하기 
 - CF-RecSys(❄️)
 - SBERT(🔥)
@@ -94,7 +101,7 @@
     - 아이템 시퀀스 정보와 텍스트 정보가 유사해지도록
     - 유저 Representation으로 아이템 추천을 잘 하도록 
 
-## Stage 2 
+## Stage 2 : 추천 단계
 
 <img src="https://github.com/user-attachments/assets/f6e087ff-e47f-4807-847f-50e1673473f1" width="400"/>
 
