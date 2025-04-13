@@ -7,7 +7,7 @@
 ![image](https://github.com/user-attachments/assets/a951caf1-c583-49c0-a68b-459273d89ca7)
 
 
-**이 논문은 기존 추천 시스템의 한계(cold/warm 시나리오에 대한 성능 저하)를 보완하기 위해 LLM을 활용한 새로운 추천 시스템, **"A-LLMRec"** 을 제안함.**
+**이 논문은 **"Sequential Recommendation" task**를 수행하는데 있어서, 기존 추천 시스템의 한계(cold/warm 시나리오에 대한 성능 저하)를 보완하기 위해 LLM을 활용한 새로운 추천 시스템, **"A-LLMRec"** 을 제안함.**
 
 ![image](https://github.com/user-attachments/assets/a496e93b-44fe-42a5-a32a-4dca6b9bf666)
 
@@ -32,14 +32,25 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
   - CF-RecSys, LLM 둘 다 학습 필요없음, 둘 사이를 연결하는 정렬 네트워크(alignment network)만 학습시키면 됨.
   - 자연어 생성까지 가능(예를 들어, 사용자의 선호 장르 예측)
 
-# 2. Related Works 
-[추천 시스템 정리](https://github.com/Songwooseok123/Study_Space/wiki/%EC%B6%94%EC%B2%9C%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%8A%A4%ED%84%B0%EB%94%94-(%EC%98%88%EC%A0%95))
-- Collaborative Filtering (CF)
-  - Cold 시나리오에 대한 한계 존재
-- Modality-aware Recommender System
-  - CF의 Cold 시나리오에 대한 한계를 해결하기 위한 방법으로 사용자나 아이템의 모달리티 정보(예: 사용자 인구통계, 아이템 제목, 설명 또는 이미지 등)를 활용
-- LLM-based Recommender Systeams
-  - TALLRec: converts the conventional recommendation task into an instruction text and uses it  for fine-tuning, it still fails to explicitly capture the collaborative  knowledge that is crucial in warm scenarios.
+# 2. Related Works -> 실험 Baseline으로 쓰인 3가지 방법 
+
+### Collaborative filtering (CF-RecSys)
+- 다른 부가 정보 없이 collaborative information만 활용
+- NCF, NextItNet, GRU4Rec, SASRec
+
+### Modality-aware
+- 아이템의 text 정보를 이용하지만 LLM을 기반으로하지 않는 방법론
+- **MoRec, CTRL**: 두 단계로 구성된 방법론
+  1. Text 정보를 기반으로 아이템 임베딩 획득
+  2. 획득한 아이템 임베딩으로 CF-RecSys 모델 훈련 (본 실험 시 SASRec 활용)
+- **Reformer**: collaborative 정보 없이 오직 text 정보만을 이용해 Longformer를 추천 과업 전용 언어 모델로 활용
+
+### LLM-based
+- **LLM-only**: facebook/opt-6.7b를 이용하여 해당 prompt로 추천과업 진행
+- **TALLRec**: text 정보로만 구성된 prompt를 통해 LLM을 LoRA 방식으로 finetuning 진행
+- **MLP-LLM**: A-LLMRec 구조에서 stage-1에서 획득한 사용자 및 아이템 임베딩 활용이 아닌,  
+  frozen CF-RecSys에서 획득한 사용자 및 아이템 임베딩을 LLM의 임베딩 사이즈에 맞게 조정하여 활용한 경우
+![image](https://github.com/user-attachments/assets/6573ac2e-f61c-4e6f-a742-352565537c59)
 
 
 # 3. 문제 정의 
@@ -48,7 +59,7 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
   → historical user-item interaction dataset (사용자와 아이템의 과거 상호작용 데이터를 의미)
 
   - **𝑈**: 사용자 집합  
-    - U = {u1, u2, ..., uN}
+    - 𝑈 = {u1, u2, ..., uN}
   - **𝐼**: 아이템 집합  
     - 영화 추천이라면 영화들의 집합.
     - **i ∈ 𝐼 → (tⁱ, dⁱ) ∈ 𝒯**  
@@ -65,7 +76,7 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
 **Sequential Recommendation**: 사용자의 아이템 상호작용 시퀀스를 기반으로 다음 아이템을 예측하는 것이 목표
 
 - **E ∈ ℝ<sup>|𝐼|×d</sup>**  
-  → 아이템 임베딩 행렬 (Collaborative Filtering 기반 추천 시스템을 위한)
+  → 아이템 임베딩 행렬(CF-RecSys에 아이템 시퀀스 S를 입력하면 나오는 output)
   - |I|는 전체 아이템 개수, d는 임베딩 차원 수.
 
 - **S = {SS¹, S², ..., S<sup>|𝑈|</sup>}**  
@@ -95,32 +106,156 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
 
 <img src="https://github.com/user-attachments/assets/20172db5-6402-4555-ac39-e97ac3a7d568" width="700"/>
 
-![image](https://github.com/user-attachments/assets/2093cfb3-b95b-40f1-893d-efeeb422a271)
+![image](https://github.com/user-attachments/assets/fe4c46b4-ea83-404e-8d2a-b9a177f36233)
+- 목적함수는 위와 같다. 각각의 loss에 대해서 설명하겠음.
 
-- 목적함수는 위와 같음. 
-
-### 4.1.1 Loss_matching 
+### 4.1.1 L_matching(matching loss) 
 - CF에서 나온 Item embeddings(Collaborative knowledge)과 그와 관련된 Textual knowledge를 align하는 단계
-- collaborative 정보가 담긴 아이템의 임베딩에 textual 정보를 주입하기 
+- collaborative 정보가 담긴 아이템의 임베딩에 textual 정보를 주입한다고 생각하면 될듯  
 - CF-RecSys(❄️)
-- SBERT(🔥)
-  - 아이템의 textual 정보(title+description)를 인코딩
-- Alignment Network(🔥)  
-  - 협업 필터링에서 얻은 아이템 시퀀스 정보와 SBERT에서 얻은 아이템 텍스트 정보를 동일한 공간에서 연결
-  - 학습 방법
-    - 아이템 시퀀스 정보와 텍스트 정보가 유사해지도록
-    - 유저 Representation으로 아이템 추천을 잘 하도록 
-### 4.1.2 Loss_item_recon, Loss_text_recon
+  - 사용자의 과거 user-item interation history를 기반으로 **아이템 임베딩** 생성 
+- SBERT(🔥) +텍스트 임베딩
+  - 아이템의 textual 정보(title+description)를 임베딩 
+- 두 개의 인코더 
+  - 아이템 임베딩과 텍스트 임베딩을 공통 잠재 공간(latent space) 으로 매핑하기 위해 두 개의 MLP 기반 인코더를 사용함:
+    - $f^{enc}_I$(🔥): CF-RecSys의 아이템 임베딩 Eᵢ → 잠재 임베딩 eᵢ (차원: d → d′)
+    - $f^{enc}_T$(🔥): SBERT의 텍스트 임베딩 Qᵢ → 잠재 임베딩 qᵢ (차원: 768 → d′)
+
+
+![image](https://github.com/user-attachments/assets/915925cf-a753-4afc-9d4e-06a586ffce3c)
+
+- 잠재 공간에서 eᵢ와 qᵢ를 최대한 가깝게 정렬(아이템 시퀀스 정보와 텍스트 정보가 유사해지도록)
+- 이 정렬은 LLM이 이후에 협업 임베딩 정보를 텍스트처럼 이해하고 활용할 수 있도록 함.
+  - **문제점: Over-smoothing**
+    - 단순히 eᵢ ≈ qᵢ가 되도록 학습하면, 두 임베딩이 무의미하게 평균화된 정보(즉, 모두 비슷하게)로 수렴할 위험이 있음.
+    - 극단적으로는 모든 벡터가 0으로 수렴할 수도 있음.
+    
+### 4.1.2 L_item_recon, L_text_recon
+복원 네트워크(Decoders) + Reconstruction Loss
+
+![image](https://github.com/user-attachments/assets/97a16e55-5fd0-4e99-bd21-468833811d36)
+
+
+이를 방지하기 위해, 각 인코더 뒤에 디코더를 붙여 입력 복원을 시도함:
+
+
+f_dec_I(🔥): eᵢ → Êᵢ → 원래 아이템 임베딩 Eᵢ 복원
+
+f_dec_T(🔥): qᵢ → Q̂ᵢ → 원래 텍스트 임베딩 Qᵢ 복원
+
 
 ### 4.1.3 Loss_Recommendataion
+- 유저 Representation으로 아이템 추천을 잘 하도록 
 
+![image](https://github.com/user-attachments/assets/7d774db5-0c88-4186-9f8a-7db6ed794432)
 
+텍스트와 협업 지식을 매칭하는 것도 중요하지만,
+모델이 추천(task)의 구조를 알도록 하는 명시적인 학습도 필요하다.
 
-- 학습 후 Joint Collaborative-Text Embedding를 얻어내는 f_I encoder를 stage 2 에서 활용 
+진짜 클릭한 아이템은 높게,
+
+무관한 아이템은 낮게 예측하게끔 모델을 훈련시키는 것.
+
+* $x_u$: 사용자 $u$의 representation (CF-RecSys가 만들어냄)
+* $\hat{e}_{\text{pos}} = f_I^{dec}(f_I^{enc}(E_{\text{pos}}))$: **positive item (사용자가 실제 클릭한 아이템)의 최종 임베딩**
+* $\hat{e}_{\text{neg}}$: 부정 아이템 (사용자가 안 본 것)
+
+user representation 
+$x_u$
+ 은 지금까지 본 아이템들 기반으로 만들어졌고,
+
+positive item 임베딩 
+𝑒
+^
+pos
+e
+^​은 앞으로 클릭할 아이템을 나타내.
+
+→ 이 둘이 비슷해야 = 사용자 취향과 아이템이 잘 맞음 → 그래서 dot product가 커지도록 (= 유사도가 높게) 학습함.
+
+- Joint Collaborative-Text Embedding
+
+![image](https://github.com/user-attachments/assets/fe4c46b4-ea83-404e-8d2a-b9a177f36233)
+
+- 위의 목적함수로 학습 후 $f_I^{enc}$에서 얻어지는 임베딩($e_i$ = $f_I^{enc}$ $(E_i)$ )을 "Joint Collaborative-Text Embedding" 이라고 함
+  - CF에서 나온 Item embeddings(Collaborative knowledge)과 그와 관련된 Textual knowledge가 align 된 상태
+     - collaborative 정보가 담긴 아이템의 임베딩에 textual 정보를 주입되었다고 생각해도 됨
+- 학습된 $f_I^{enc}$는 stage 2에서 활용됨($f_I^{enc}$를 통해 나온 $e_i$ 가 LLM의 입력으로 들어갈거임)
+  
 ## Stage 2 : Alignment between Joint Collaborative-Text Embedding and LLM
 
 <img src="https://github.com/user-attachments/assets/f6e087ff-e47f-4807-847f-50e1673473f1" width="700"/>
 
+Stage-1에서 CF-RecSys와 SBERT를 통해 얻은 **joint collaborative-text embedding (eᵢ)**과 user representation (xᵤ)을
+
+LLM이 이해할 수 있도록 LLM의 token embedding space로 **투영(project)**시켜서
+
+Prompt 형태로 LLM에 입력해서 사용자 맞춤 추천을 생성하는 게 목표야.
+🔸 4.2.1 Projecting collaborative knowledge onto the token space of LLM
+왜 projection이 필요한가?
+LLM은 고정된 token embedding space (예: 768 or 1024 차원) 안에서만 작동해.
+
+그런데 Stage-1에서 뽑은 xᵤ ∈ ℝᵈ, eᵢ ∈ ℝᵈ′ 는 그 공간과 차원이 다르고 의미도 다름.
+
+그래서 xᵤ와 eᵢ를 LLM이 이해할 수 있도록 변환하는 두 개의 MLP를 사용해서 projection을 해줘야 해.
+
+어떻게 projection 하나?
+두 개의 MLP를 사용:
+
+F_U: user representation xᵤ ∈ ℝᵈ → Oᵤ ∈ ℝᵈᵗᵒᵏᵉⁿ
+
+F_I: item embedding eᵢ ∈ ℝᵈ′ → Oᵢ ∈ ℝᵈᵗᵒᵏᵉⁿ
+
+여기서 Oᵤ, Oᵢ는 이제 LLM이 이해할 수 있는 token embedding처럼 사용할 수 있어.
+
+🔸 4.2.2 Prompt Design for Integrating Collaborative Knowledge
+왜 prompt가 중요한가?
+LLM은 우리가 문장을 잘 구성해서 주면 그 맥락(context)을 잘 이해해.
+
+그래서 “prompt engineering”이 중요하고, LLM이 “너 이 사용자에게 어떤 아이템 추천해줘”를 이해하도록 prompt를 잘 만들어야 해.
+
+기존 방식의 한계
+기존 LLM 기반 추천 모델들은 대부분 cold-start 문제 (새로운 아이템 설명만 보고 추천)만 다뤘어.
+
+이 방식은 사용자 행동(협업 정보)를 무시해.
+
+A-LLMRec의 새 방식
+**협업 정보(xᵤ)와 텍스트 정보(eᵢ)**를 모두 prompt에 녹여서 warm/cold 모두 다루는 추천이 가능하도록 해.
+
+구조는 이렇게 구성돼:
+
+plaintext
+복사
+편집
+[Oᵤ] + "Recommend next item for this user based on the following items:" +
+"title: Avengers" + [Oᵢ] + ...
+여기서:
+
+[Oᵤ]: 사용자 u에 대한 임베딩 (soft prompt처럼 앞에 둬서 personalization)
+
+"title: Avengers": 아이템 설명
+
+[Oᵢ]: 그 아이템의 joint embedding
+
+이걸 통해 LLM은 “아, 이 사용자에 대해 이런 정보가 있고, 이런 아이템들을 봤구나”를 이해할 수 있어.
+
+🔸 학습 목표 (목적 함수)
+목적함수 수식 (Equation 8):
+\max_θ \sum_{Sᵤ ∈ S} \sum_{k=1}^{|yᵤ|} \log P_{θ,Θ}(yᵤ_k \mid pᵤ, yᵤ_{<k})
+구성요소 설명:
+θ: 학습 가능한 파라미터 (projection MLP들: F_U, F_I)
+
+Θ: 고정된 LLM 파라미터 (즉, LLM은 fine-tuning 안 함)
+
+pᵤ: 사용자 u에 대한 prompt 입력 (Oᵤ 포함, 아이템들 정보 포함)
+
+yᵤ: 사용자 u가 다음에 클릭한 아이템의 title 텍스트
+
+yᵤₖ: title 텍스트의 k번째 토큰 (예: “Avengers” → [“A”, “ven”, “gers”])
+
+yᵤ₍<k₎: k번째 토큰 이전까지의 시퀀스 (문장을 예측할 때 쓰는 언어 모델 방식)
+
+→ 즉, LLM에게 prompt를 줘서 “이 사용자는 어떤 아이템을 클릭할까?” 하고, 실제 클릭한 아이템의 **제목(title)**을 token-by-token으로 예측하게 학습하는 거야.
 - LLM(❄️)
 
 # 5. 실험 & 평가
@@ -130,23 +265,6 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
   - 영화, 게임, 뷰티, 장난감
 ## 5.2 Baselines
 
-### Collaborative filtering (CF-RecSys)
-- 다른 부가 정보 없이 collaborative information만 활용
-- NCF, NextItNet, GRU4Rec, SASRec
-
-### Modality-aware
-- 아이템의 text 정보를 이용하지만 LLM을 기반으로하지 않는 방법론
-- **MoRec, CTRL**: 두 단계로 구성된 방법론
-  1. Text 정보를 기반으로 아이템 임베딩 획득
-  2. 획득한 아이템 임베딩으로 CF-RecSys 모델 훈련 (본 실험 시 SASRec 활용)
-- **Reformer**: collaborative 정보 없이 오직 text 정보만을 이용해 Longformer를 추천 과업 전용 언어 모델로 활용
-
-### LLM-based
-- **LLM-only**: facebook/opt-6.7b를 이용하여 해당 prompt로 추천과업 진행
-- **TALLRec**: text 정보로만 구성된 prompt를 통해 LLM을 LoRA 방식으로 finetuning 진행
-- **MLP-LLM**: A-LLMRec 구조에서 stage-1에서 획득한 사용자 및 아이템 임베딩 활용이 아닌,  
-  frozen CF-RecSys에서 획득한 사용자 및 아이템 임베딩을 LLM의 임베딩 사이즈에 맞게 조정하여 활용한 경우
-![image](https://github.com/user-attachments/assets/6573ac2e-f61c-4e6f-a742-352565537c59)
 
 ## 5.3 Experiments  
 ### Experimental Setup
