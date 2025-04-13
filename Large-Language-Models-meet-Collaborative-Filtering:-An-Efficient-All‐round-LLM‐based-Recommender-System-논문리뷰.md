@@ -87,9 +87,15 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
 # 4. Method
 
 
-## Stage 1 : Align 단계
-<img src="https://github.com/user-attachments/assets/2ad177af-a8ec-4fd4-baf7-62967afb0163" width="400"/>
+## Stage 1 : Alignment between Collaborative and Textual Knowledge
 
+<img src="https://github.com/user-attachments/assets/20172db5-6402-4555-ac39-e97ac3a7d568" width="700"/>
+
+![image](https://github.com/user-attachments/assets/2093cfb3-b95b-40f1-893d-efeeb422a271)
+
+- 목적함수는 위와 같음. 
+
+### 4.1.1 Loss_matching 
 - CF에서 나온 Item embeddings(Collaborative knowledge)과 그와 관련된 Textual knowledge를 align하는 단계
 - collaborative 정보가 담긴 아이템의 임베딩에 textual 정보를 주입하기 
 - CF-RecSys(❄️)
@@ -100,10 +106,16 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
   - 학습 방법
     - 아이템 시퀀스 정보와 텍스트 정보가 유사해지도록
     - 유저 Representation으로 아이템 추천을 잘 하도록 
+### 4.1.2 Loss_item_recon, Loss_text_recon
 
-## Stage 2 : 추천 단계
+### 4.1.3 Loss_Recommendataion
 
-<img src="https://github.com/user-attachments/assets/f6e087ff-e47f-4807-847f-50e1673473f1" width="400"/>
+
+
+- 학습 후 Joint Collaborative-Text Embedding를 얻어내는 f_I encoder를 stage 2 에서 활용 
+## Stage 2 : Alignment between Joint Collaborative-Text Embedding and LLM
+
+<img src="https://github.com/user-attachments/assets/f6e087ff-e47f-4807-847f-50e1673473f1" width="700"/>
 
 - LLM(❄️)
 
