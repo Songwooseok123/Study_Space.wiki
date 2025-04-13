@@ -50,8 +50,8 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
 - **TALLRec**: text 정보로만 구성된 prompt를 통해 LLM을 LoRA 방식으로 finetuning 진행
 - **MLP-LLM**: A-LLMRec 구조에서 stage-1에서 획득한 사용자 및 아이템 임베딩 활용이 아닌,  
   frozen CF-RecSys에서 획득한 사용자 및 아이템 임베딩을 LLM의 임베딩 사이즈에 맞게 조정하여 활용한 경우
-![image](https://github.com/user-attachments/assets/6573ac2e-f61c-4e6f-a742-352565537c59)
 
+<img src="https://github.com/user-attachments/assets/6573ac2e-f61c-4e6f-a742-352565537c59" width="400"/>
 
 # 3. 문제 정의 
 ## Notations
@@ -100,29 +100,35 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
 
 
 # 4. Method
-
+밑의 2개 단계로 나뉨
+- 1단계: Collaborative knowledge와 Textual knowledge를 정렬하는 단계 
+- 2단계: Joint Collaborative-Text 임베딩과 LLM을 정렬하는 단계
 
 ## Stage 1 : Alignment between Collaborative and Textual Knowledge
 
 <img src="https://github.com/user-attachments/assets/20172db5-6402-4555-ac39-e97ac3a7d568" width="700"/>
 
+- 목적함수는 다음과 같다. 각각의 loss에 대해서 설명하겠음.
+
 ![image](https://github.com/user-attachments/assets/fe4c46b4-ea83-404e-8d2a-b9a177f36233)
-- 목적함수는 위와 같다. 각각의 loss에 대해서 설명하겠음.
 
 ### 4.1.1 L_matching(matching loss) 
 - CF에서 나온 Item embeddings(Collaborative knowledge)과 그와 관련된 Textual knowledge를 align하는 단계
-- collaborative 정보가 담긴 아이템의 임베딩에 textual 정보를 주입한다고 생각하면 될듯  
-- CF-RecSys(❄️)
-  - 사용자의 과거 user-item interation history를 기반으로 **아이템 임베딩** 생성 
-- SBERT(🔥) +텍스트 임베딩
-  - 아이템의 textual 정보(title+description)를 임베딩 
+  - collaborative 정보가 담긴 아이템의 임베딩에 textual 정보를 주입한다고 생각하면 될듯  
+- **CF-RecSys(❄️)**
+  - 사용자의 과거 user-item interation history를 기반으로 **아이템 임베딩($E_i$)** 생성 
+- **SBERT(🔥) +텍스트 임베딩**
+  - 아이템의 textual 정보(title+description)로 **텍스트 임베딩($Qᵢ$)** 생성
 - 두 개의 인코더 
+
+<img src="https://github.com/user-attachments/assets/8e8f8476-47ab-4df4-b1b3-ed7a5e4c0f1f" width="100"/>
+
+
   - 아이템 임베딩과 텍스트 임베딩을 공통 잠재 공간(latent space) 으로 매핑하기 위해 두 개의 MLP 기반 인코더를 사용함:
-    - $f^{enc}_I$(🔥): CF-RecSys의 아이템 임베딩 Eᵢ → 잠재 임베딩 eᵢ (차원: d → d′)
-    - $f^{enc}_T$(🔥): SBERT의 텍스트 임베딩 Qᵢ → 잠재 임베딩 qᵢ (차원: 768 → d′)
+    - **$f^{enc}_I$(🔥):** CF-RecSys의 아이템 임베딩 Eᵢ → 잠재 임베딩 eᵢ (차원: d → d′)
+    - **$f^{enc}_T$(🔥):** SBERT의 텍스트 임베딩 Qᵢ → 잠재 임베딩 qᵢ (차원: 768 → d′)
 
-
-![image](https://github.com/user-attachments/assets/915925cf-a753-4afc-9d4e-06a586ffce3c)
+<img src="https://github.com/user-attachments/assets/915925cf-a753-4afc-9d4e-06a586ffce3c" width="400"/>
 
 - 잠재 공간에서 eᵢ와 qᵢ를 최대한 가깝게 정렬(아이템 시퀀스 정보와 텍스트 정보가 유사해지도록)
 - 이 정렬은 LLM이 이후에 협업 임베딩 정보를 텍스트처럼 이해하고 활용할 수 있도록 함.
@@ -144,7 +150,7 @@ f_dec_I(🔥): eᵢ → Êᵢ → 원래 아이템 임베딩 Eᵢ 복원
 f_dec_T(🔥): qᵢ → Q̂ᵢ → 원래 텍스트 임베딩 Qᵢ 복원
 
 
-### 4.1.3 Loss_Recommendataion
+### 4.1.3 L_rec(recommendation loss)
 - 유저 Representation으로 아이템 추천을 잘 하도록 
 
 ![image](https://github.com/user-attachments/assets/7d774db5-0c88-4186-9f8a-7db6ed794432)
