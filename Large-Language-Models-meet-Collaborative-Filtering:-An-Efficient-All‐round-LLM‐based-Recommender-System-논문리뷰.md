@@ -136,50 +136,33 @@ Figure 1: Comparisons between collaborative filtering model (SASRec), modality-a
     - 단순히 eᵢ ≈ qᵢ가 되도록 학습하면, 두 임베딩이 무의미하게 평균화된 정보(즉, 모두 비슷하게)로 수렴할 위험이 있음.
     - 극단적으로는 모든 벡터가 0으로 수렴할 수도 있음.
     
-### 4.1.2 L_item_recon, L_text_recon
-복원 네트워크(Decoders) + Reconstruction Loss
+### 4.1.2 L_item_recon, L_text_recon (Reconstruction Loss) 
 
-![image](https://github.com/user-attachments/assets/97a16e55-5fd0-4e99-bd21-468833811d36)
+<img src = "https://github.com/user-attachments/assets/97a16e55-5fd0-4e99-bd21-468833811d36" width ="400"/>
 
+위의 Over-smoothing 현상을 방지하기 위해, 각 인코더 뒤에 디코더를 붙여 입력 복원을 시도함-> 핵심정보를 인코딩하도록 학습하는 loss임. 
 
-이를 방지하기 위해, 각 인코더 뒤에 디코더를 붙여 입력 복원을 시도함:
+**$f^{dec}_I$(🔥):** eᵢ → Êᵢ → 원래 아이템 임베딩 Eᵢ 복원
 
-
-f_dec_I(🔥): eᵢ → Êᵢ → 원래 아이템 임베딩 Eᵢ 복원
-
-f_dec_T(🔥): qᵢ → Q̂ᵢ → 원래 텍스트 임베딩 Qᵢ 복원
+**$f^{dec}_T$(🔥):** qᵢ → Q̂ᵢ → 원래 텍스트 임베딩 Qᵢ 복원
 
 
 ### 4.1.3 L_rec(recommendation loss)
-- 유저 Representation으로 아이템 추천을 잘 하도록 
+- user Representation($x_u$)으로 아이템 추천을 잘 하도록 학습하는 loss  
 
-![image](https://github.com/user-attachments/assets/7d774db5-0c88-4186-9f8a-7db6ed794432)
+<img src ="https://github.com/user-attachments/assets/7d774db5-0c88-4186-9f8a-7db6ed794432" width = "400/">
 
-텍스트와 협업 지식을 매칭하는 것도 중요하지만,
-모델이 추천(task)의 구조를 알도록 하는 명시적인 학습도 필요하다.
-
-진짜 클릭한 아이템은 높게,
-
-무관한 아이템은 낮게 예측하게끔 모델을 훈련시키는 것.
+- 텍스트와 협업 지식을 매칭하는 것도 중요하지만, 모델이 추천(task)의 구조를 알도록 하는 명시적인 학습도 필요하다.
+- 학습 방법: 진짜 클릭한 아이템은 높게, 무관한 아이템은 낮게 예측하게끔.
 
 * $x_u$: 사용자 $u$의 representation (CF-RecSys가 만들어냄)
-* $\hat{e}_{\text{pos}} = f_I^{dec}(f_I^{enc}(E_{\text{pos}}))$: **positive item (사용자가 실제 클릭한 아이템)의 최종 임베딩**
-* $\hat{e}_{\text{neg}}$: 부정 아이템 (사용자가 안 본 것)
+* $E_{i^u}$: **positive item (사용자가 실제 클릭한 아이템)의 임베딩**
+* $E_{i^{u,-}}$: 부정 아이템 (사용자가 안 본 것)
 
-user representation 
-$x_u$
- 은 지금까지 본 아이템들 기반으로 만들어졌고,
+- user representation( $x_u$)은 지금까지 본 아이템들 기반으로 만들어졌고, positive item 임베딩($E_{i^u}$)이 인코더, 디코더를 통과해서 나온 임베딩은 앞으로 클릭할 아이템을 나타냄. 
+  - → 이 둘이 비슷해야 = 사용자 취향과 아이템이 잘 맞음 → 그래서 dot product가 커지도록 (= 유사도가 높게) 학습함.
 
-positive item 임베딩 
-𝑒
-^
-pos
-e
-^​은 앞으로 클릭할 아이템을 나타내.
-
-→ 이 둘이 비슷해야 = 사용자 취향과 아이템이 잘 맞음 → 그래서 dot product가 커지도록 (= 유사도가 높게) 학습함.
-
-- Joint Collaborative-Text Embedding
+### 4.1.4 Joint Collaborative-Text Embedding
 
 ![image](https://github.com/user-attachments/assets/fe4c46b4-ea83-404e-8d2a-b9a177f36233)
 
@@ -190,79 +173,53 @@ e
   
 ## Stage 2 : Alignment between Joint Collaborative-Text Embedding and LLM
 
+Stage-1에서 CF-RecSys와 SBERT를 통해 얻은 **joint collaborative-text embedding (eᵢ)**과 user representation (xᵤ)을 LLM이 이해할 수 있도록 LLM의 token embedding space로 **투영(project)**시키고, Prompt 형태로 LLM에 입력해서 사용자 맞춤 추천을 생성하는 게 목표.
+
 <img src="https://github.com/user-attachments/assets/f6e087ff-e47f-4807-847f-50e1673473f1" width="700"/>
 
-Stage-1에서 CF-RecSys와 SBERT를 통해 얻은 **joint collaborative-text embedding (eᵢ)**과 user representation (xᵤ)을
+### 4.2.1 Projecting collaborative knowledge onto the token space of LLM
 
-LLM이 이해할 수 있도록 LLM의 token embedding space로 **투영(project)**시켜서
+- 왜 projection이 필요한가?
+  - LLM은 고정된 token embedding space (예: 768 or 1024 차원) 안에서만 작동함.
+  - 그런데 Stage-1에서 뽑은 xᵤ ∈ ℝᵈ, eᵢ ∈ ℝᵈ′ 는 그 공간과 차원이 다르고 의미도 다름.
+  - 그래서 xᵤ와 eᵢ를 LLM이 이해할 수 있도록 변환하는 두 개의 MLP를 사용해서 projection을 해줘야함. 
 
-Prompt 형태로 LLM에 입력해서 사용자 맞춤 추천을 생성하는 게 목표야.
-🔸 4.2.1 Projecting collaborative knowledge onto the token space of LLM
-왜 projection이 필요한가?
-LLM은 고정된 token embedding space (예: 768 or 1024 차원) 안에서만 작동해.
+$F_U$: user representation xᵤ ∈ ℝᵈ → Oᵤ ∈ ℝᵈᵗᵒᵏᵉⁿ
 
-그런데 Stage-1에서 뽑은 xᵤ ∈ ℝᵈ, eᵢ ∈ ℝᵈ′ 는 그 공간과 차원이 다르고 의미도 다름.
+$F_I$: item embedding eᵢ ∈ ℝᵈ′ → Oᵢ ∈ ℝᵈᵗᵒᵏᵉⁿ
 
-그래서 xᵤ와 eᵢ를 LLM이 이해할 수 있도록 변환하는 두 개의 MLP를 사용해서 projection을 해줘야 해.
+- 여기서 Oᵤ, Oᵢ는 이제 LLM이 이해할 수 있는 token embedding처럼 사용할 수 있다.
 
-어떻게 projection 하나?
-두 개의 MLP를 사용:
+### 4.2.2 Prompt Design for Integrating Collaborative Knowledge
 
-F_U: user representation xᵤ ∈ ℝᵈ → Oᵤ ∈ ℝᵈᵗᵒᵏᵉⁿ
+**협업 정보(xᵤ)와 텍스트 정보(eᵢ)**를 모두 prompt에 녹여서 warm/cold 모두 다루는 추천이 가능하도록 하기 위함. 
 
-F_I: item embedding eᵢ ∈ ℝᵈ′ → Oᵢ ∈ ℝᵈᵗᵒᵏᵉⁿ
+<img src ="https://github.com/user-attachments/assets/5841b162-5a6c-41b6-a2a4-8127fe030bc9" width = "500/">
 
-여기서 Oᵤ, Oᵢ는 이제 LLM이 이해할 수 있는 token embedding처럼 사용할 수 있어.
+- 여기서 주황색 부분이 [Oᵤ] 
+  - 사용자 u에 대한 임베딩 (soft prompt처럼 앞에 둬서 personalization)
+- 하늘색부분이 [Oᵢ]
+  - 그 아이템의 joint embedding
 
-🔸 4.2.2 Prompt Design for Integrating Collaborative Knowledge
-왜 prompt가 중요한가?
-LLM은 우리가 문장을 잘 구성해서 주면 그 맥락(context)을 잘 이해해.
+- 이걸 통해 LLM은 “아, 이 사용자에 대해 이런 정보가 있고, 이런 아이템들을 봤구나”를 이해할 수 있는 듯.
 
-그래서 “prompt engineering”이 중요하고, LLM이 “너 이 사용자에게 어떤 아이템 추천해줘”를 이해하도록 prompt를 잘 만들어야 해.
+#### 목적 함수
 
-기존 방식의 한계
-기존 LLM 기반 추천 모델들은 대부분 cold-start 문제 (새로운 아이템 설명만 보고 추천)만 다뤘어.
+<img src="https://github.com/user-attachments/assets/4a76f217-7930-4ce7-9a80-098223b0c867" width = "300/">
 
-이 방식은 사용자 행동(협업 정보)를 무시해.
+- θ: 학습 가능한 파라미터 (projection MLP들: $F_U$, $F_I$)
 
-A-LLMRec의 새 방식
-**협업 정보(xᵤ)와 텍스트 정보(eᵢ)**를 모두 prompt에 녹여서 warm/cold 모두 다루는 추천이 가능하도록 해.
+- Θ: 고정된 LLM 파라미터 (즉, LLM은 fine-tuning 안 함)
 
-구조는 이렇게 구성돼:
+- $p^u$: 사용자 u에 대한 prompt 입력 (Oᵤ 포함, 아이템들 정보 포함)
 
-plaintext
-복사
-편집
-[Oᵤ] + "Recommend next item for this user based on the following items:" +
-"title: Avengers" + [Oᵢ] + ...
-여기서:
+- $y^u$: 사용자 u가 다음에 클릭한 아이템의 title 텍스트
 
-[Oᵤ]: 사용자 u에 대한 임베딩 (soft prompt처럼 앞에 둬서 personalization)
+$y^u_{k}$: title 텍스트의 k번째 토큰 (예: “Avengers” → [“A”, “ven”, “gers”])
 
-"title: Avengers": 아이템 설명
+$y^u_{<k}$: k번째 토큰 이전까지의 시퀀스 (문장을 예측할 때 쓰는 언어 모델 방식)
 
-[Oᵢ]: 그 아이템의 joint embedding
-
-이걸 통해 LLM은 “아, 이 사용자에 대해 이런 정보가 있고, 이런 아이템들을 봤구나”를 이해할 수 있어.
-
-🔸 학습 목표 (목적 함수)
-목적함수 수식 (Equation 8):
-\max_θ \sum_{Sᵤ ∈ S} \sum_{k=1}^{|yᵤ|} \log P_{θ,Θ}(yᵤ_k \mid pᵤ, yᵤ_{<k})
-구성요소 설명:
-θ: 학습 가능한 파라미터 (projection MLP들: F_U, F_I)
-
-Θ: 고정된 LLM 파라미터 (즉, LLM은 fine-tuning 안 함)
-
-pᵤ: 사용자 u에 대한 prompt 입력 (Oᵤ 포함, 아이템들 정보 포함)
-
-yᵤ: 사용자 u가 다음에 클릭한 아이템의 title 텍스트
-
-yᵤₖ: title 텍스트의 k번째 토큰 (예: “Avengers” → [“A”, “ven”, “gers”])
-
-yᵤ₍<k₎: k번째 토큰 이전까지의 시퀀스 (문장을 예측할 때 쓰는 언어 모델 방식)
-
-→ 즉, LLM에게 prompt를 줘서 “이 사용자는 어떤 아이템을 클릭할까?” 하고, 실제 클릭한 아이템의 **제목(title)**을 token-by-token으로 예측하게 학습하는 거야.
-- LLM(❄️)
+→ 즉, LLM에게 prompt를 줘서 “이 사용자는 어떤 아이템을 클릭할까?” 하고, 실제 클릭한 아이템의 **제목(title)**을 token-by-token으로 예측하게 학습하는 것.
 
 # 5. 실험 & 평가
 다양한 상황에서 실험을 엄청 많이함. 
@@ -270,13 +227,13 @@ yᵤ₍<k₎: k번째 토큰 이전까지의 시퀀스 (문장을 예측할 때 
 - Amazon dataset에서 4개 카테고리
   - 영화, 게임, 뷰티, 장난감
 ## 5.2 Baselines
-
+- related works 에 있는 방법들 
 
 ## 5.3 Experiments  
 ### Experimental Setup
 
-- **Test item**: `i_{|S^u|}^u`  
-- **Valid item**: `i_{1:|S^u|-1}^u`
+- **Test item**: $i_{|S^u|}^u$  
+- **Valid item**: $i_{1:|S^u|-1}^u$
 
 - **Max length**: 별도 설정 없음
 
@@ -326,9 +283,7 @@ yᵤ₍<k₎: k번째 토큰 이전까지의 시퀀스 (문장을 예측할 때 
   ▪ Warm에서는 collaborative 정보 활용이 더 유리  
   ▪ **결론**: Cold/warm 및 모든 데이터셋에서 **A-LLMRec > other baselines**
 
-- Cold/warm item
-
-### Cold user -> 여기부터는 영상 보면서 정리... 
+### Cold user
 ### Cross-domain 
 ### Few-shot  
 
