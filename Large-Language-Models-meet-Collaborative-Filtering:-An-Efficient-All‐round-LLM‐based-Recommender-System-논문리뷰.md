@@ -7,7 +7,10 @@
 ![image](https://github.com/user-attachments/assets/a951caf1-c583-49c0-a68b-459273d89ca7)
 
 
-**이 논문은 **"Sequential Recommendation" task**를 수행하는데 있어서, 기존 추천 시스템의 한계(cold/warm 시나리오에 대한 성능 저하)를 보완하기 위해 LLM을 활용한 새로운 추천 시스템, **"A-LLMRec"** 을 제안함.**
+**이 논문은 **"Sequential Recommendation" task**를 수행하는데 있어서, 기존 추천 시스템의 한계를 보완하기 위해 LLM을 활용한 새로운 추천 시스템, **"A-LLMRec"** 을 제안함.**
+- 기존 추천시스템의 한계: cold/warm 시나리오에 대한 성능 저하
+  - 참고로, cold 시나리오: 추천 시스템에서 데이터가 적은 경우(추천시스템의 초기상태로써 사용자 또는 아이템간의 관계나 상호작용 데이터가 적거나 없는 경우)
+  - warm 시나리오:  cold와 반대로, 상호작용 데이터가 맣은 경우
 
 ![image](https://github.com/user-attachments/assets/a496e93b-44fe-42a5-a32a-4dca6b9bf666)
 
@@ -15,9 +18,7 @@
 Figure 1: Comparisons between collaborative filtering model (SASRec), modality-aware model (i.e., MoRec), and LLMbased model (i.e., TALLRec) under the cold/warm1 scenarios on Amazon Movies/Video Games dataset (Hit@1)2.
 
 - 협업 필터링(Collaborative Filtering RecSys) 기반 방법의 한계 
-  - 콜드(cold) 시나리오 상황에서는 한계가 있다는 점
-    - 참고로, cold 시나리오: 추천 시스템에서 데이터가 적은 경우(추천시스템의 초기상태로써 사용자 또는 아이템간의 관계나 상호작용 데이터가 적거나 없는 경우)
-    - warm 시나리오:  cold와 반대로, 상호작용 데이터가 맣은 경우   
+  - 콜드(cold) 시나리오 상황에서는 한계가 있다는 점   
 - CF(Collaborative Filtering)의 한계를 보완하기 위해 **modality-aware 추천 시스템, llm 기반 추천시스템**이 등장 
   - 기존 CF에 비해서 cold 시나리오에 대한 효과는 좋았지만, Collaborative knowledge(사용자-상품 상호작용 정보)의 부족으로 warm 시나리오에 대한 성능은 안 좋음 
     - 즉, textual information에만 의존함, 따라서 Warm 시나리오에선 기존 CF보다 성능이 안 좋음
