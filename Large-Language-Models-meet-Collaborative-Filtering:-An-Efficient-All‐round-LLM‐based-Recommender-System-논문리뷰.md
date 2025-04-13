@@ -8,16 +8,20 @@
 
 
 **이 논문은 기존 추천 시스템의 한계(cold/warm 시나리오에 대한 성능 저하)를 보완하기 위해 LLM을 활용한 새로운 추천 시스템, **"A-LLMRec"** 을 제안함.**
+
 ![image](https://github.com/user-attachments/assets/a496e93b-44fe-42a5-a32a-4dca6b9bf666)
 
 
 Figure 1: Comparisons between collaborative filtering model (SASRec), modality-aware model (i.e., MoRec), and LLMbased model (i.e., TALLRec) under the cold/warm1 scenarios on Amazon Movies/Video Games dataset (Hit@1)2.
 
 - 협업 필터링(Collaborative Filtering RecSys) 기반 방법의 한계 
-  - 콜드 스타트(cold start) 상황에서는 한계가 있다는 점
-- CF(Collaborative Filtering)의 한계를 보완하기 위해 modality-aware 추천 시스템, llm 기반 추천시스템이 등장 
+  - 콜드(cold) 시나리오 상황에서는 한계가 있다는 점
+    - 참고로, cold 시나리오: 추천 시스템에서 데이터가 적은 경우(추천시스템의 초기상태로써 사용자 또는 아이템간의 관계나 상호작용 데이터가 적거나 없는 경우)
+    - warm 시나리오:  cold와 반대로, 상호작용 데이터가 맣은 경우   
+- CF(Collaborative Filtering)의 한계를 보완하기 위해 **modality-aware 추천 시스템, llm 기반 추천시스템**이 등장 
   - 기존 CF에 비해서 cold 시나리오에 대한 효과는 좋았지만, Collaborative knowledge(사용자-상품 상호작용 정보)의 부족으로 warm 시나리오에 대한 성능은 안 좋음 
-    - 즉, textual information에만 의존함, 따라서 Warm 시나리오에선 기존 CF보다 성능이 안 좋음  
+    - 즉, textual information에만 의존함, 따라서 Warm 시나리오에선 기존 CF보다 성능이 안 좋음
+    - 즉, Cold/Warm 상황에서 모두 Collaborative knowledge와 Text knowledge를 활용할 수 있도록, 기존 CF와 LLM을 결합하고 잠재공간을 Align하는 방법이 필요함. 
 - **본 논문 제안 방법:**
   - 기존 CF 모델이 학습한 **사용자/아이템 임베딩** 을 그대로 활용하면서, LLM의 추론 능력과 표현력을 함께 사용하는 방식
   - 구체적으로, CF의 아이템 임베딩을 LLM의 토큰 공간과 정렬(alignment)시키는 **정렬 네트워크(alignment network)를 고안**
