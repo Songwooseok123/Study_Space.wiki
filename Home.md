@@ -25,7 +25,7 @@
 - [[컴공 기초 및 면접에서 나올 수 있는 질문]]
 
 - [[RAG 시스템 구축 중 유용한 기법 정리]]
-
+- [[AI Agent 관련 기법 정리]]
 ### 2024
 - [내가 만든 llama2튜토리얼.pdf](https://github.com/Songwooseok123/Study_Space/files/14874398/llama2.pdf)
 - [p*** Tuning 정리한 자료.pdf](https://github.com/Songwooseok123/Study_Space/files/14874295/p--tuning.pdf)
