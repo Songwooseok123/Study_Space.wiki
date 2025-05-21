@@ -2,7 +2,7 @@
 
 ### 2025
 
-
+- [[RAG 시스템 구축]]
 - [Large Language Models meet Collaborative Filtering: An Efficient All-round LLM-based Recommender System 논문리뷰](https://github.com/Songwooseok123/Study_Space/wiki/Large-Language-Models-meet-Collaborative-Filtering:-An-Efficient-All%E2%80%90round-LLM%E2%80%90based-Recommender-System-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0)
 - [[PEFT LoRA 학습 시 랭크와 Alpha의 관계]] 
 - [LLM 분산학습 구현 마스터](https://github.com/Songwooseok123/llm-finetuning-)
@@ -24,7 +24,6 @@
 - [[머신러닝 기초 및 면접에서 나올 수 있는 질문]]
 - [[컴공 기초 및 면접에서 나올 수 있는 질문]]
 
-- [[RAG 시스템 구축]]
 - [[AI Agent 관련 기법 정리]]
 ### 2024
 - [내가 만든 llama2튜토리얼.pdf](https://github.com/Songwooseok123/Study_Space/files/14874398/llama2.pdf)
