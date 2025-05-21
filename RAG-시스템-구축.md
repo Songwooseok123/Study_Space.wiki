@@ -68,8 +68,8 @@ docs = loader.load_and_split() # PDF를 페이지별 Document 리스트로 분�
 - MarkdownTextSplitter : 마크다운 문법 인식 및 문서 구조를 인식하여 자연스럽게 분할
 - RecursiveCharacterTextSplitter : 단순 길이 기준 
 - Contextual chunking
- - 문서 hierarchy 기반으로 contextual를 추가한 chunk 구성
- - [anthropic의 참고하면 좋은 문서](https://www.anthropic.com/news/contextual-retrieval)
+  - 문서 hierarchy 기반으로 contextual를 추가한 chunk 구성
+  - [anthropic의 참고하면 좋은 문서](https://www.anthropic.com/news/contextual-retrieval)
 
 ## Vector store
 - Chroma 
@@ -85,13 +85,8 @@ docs = loader.load_and_split() # PDF를 페이지별 Document 리스트로 분�
   - e5-large
 
 
-## 기타 
-- 이미지와 표 처리하는 기법들 
-  - huridocs/~ 사용 
-  - 
-
-
-
+## 이미지와 표 처리
+  - HURIDOCS/pdf-document-layout-analysis 
 
 # Retriever
 
