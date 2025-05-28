@@ -1,7 +1,3 @@
-밑의 3가지 문서를 참고하여 작성했습니다. 
-- https://www.youtube.com/watch?v=p_pOIvXFDXQ
-
-
 # LangGraph 특징과 구조
 
 LLM 기반 다중 에이전트 프에임워크 
@@ -135,3 +131,6 @@ Langgraph는 노드 간 조건부 분기 및 반복 가능한 그래프 구조�
 여러 에이전트들이 협력하며 상태 전환
 
 ![image](https://github.com/user-attachments/assets/cdb8c611-72d4-4640-8907-467b767c34e3) 출처:https://www.youtube.com/watch?v=yD3SnuU6Pd8
+
+# 실습
+https://github.com/Songwooseok123/LangGraph-Practice
