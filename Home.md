@@ -2,7 +2,7 @@
 
 ### 2025
 
-- [LangChain](https://github.com/Songwooseok123/Study_Space/wiki/LangChain-%EA%B3%BC-LangGraph)
+- [LangGraph](https://github.com/Songwooseok123/Study_Space/wiki/LangChain-%EA%B3%BC-LangGraph)
 - [[RAG 시스템 구축]]
 - [Large Language Models meet Collaborative Filtering: An Efficient All-round LLM-based Recommender System 논문리뷰](https://github.com/Songwooseok123/Study_Space/wiki/Large-Language-Models-meet-Collaborative-Filtering:-An-Efficient-All%E2%80%90round-LLM%E2%80%90based-Recommender-System-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0)
 - [[PEFT LoRA 학습 시 랭크와 Alpha의 관계]] 
