@@ -93,7 +93,7 @@ compile()로 실행 가능한 그래프 객체 생성
 | 메시지 흐름      | 단방향, 고정된 순서                  | 동적, 양방향
 | 상태 공유 방식   | Chain마다 개별 입력/출력             | `State`를 통해 전체 공유 |
 | 멀티턴 처리      | 어렵거나 수동 처리 필요              | `State` 누적으로 자연스러운 멀티턴 처리 가능 |
-| 제어 흐름        | 제한적, Chain/Tool을 붙여서 분기 구현(어려움)        | 조건부 노드 전이 (`if/else` 라우팅 등) 직관적 구현 |
+| 제어 흐름        | 제한적, Chain/Tool을 붙여서 분기 구현(어려움)        | 조건부 노드 전이 (`if/else` 라우팅으로 분기 등) 직관적 구현 |
 | 복잡한 워크플로우| 코드가 복잡해짐                     | 그래프 구조로 시각적·논리적으로 깔끔하게 처리 가능 |
 
 ## 주요 활용 Scene
@@ -131,6 +131,13 @@ Langgraph는 노드 간 조건부 분기 및 반복 가능한 그래프 구조�
 여러 에이전트들이 협력하며 상태 전환
 
 ![image](https://github.com/user-attachments/assets/cdb8c611-72d4-4640-8907-467b767c34e3) 출처:https://www.youtube.com/watch?v=yD3SnuU6Pd8
+
+
+### LangGraph의 Tool Calling 로직 
+
+![image](https://github.com/user-attachments/assets/1ab40cd3-ea80-487e-8203-d85df5f60128) 출처: https://www.youtube.com/watch?v=Ubz0XIZpuVY&list=TLPQMjgwNTIwMjXmnOLbEqVMYQ&index=2
+
+- 근데 항상 tool 부르는게 아니라, chatbot이 tool을 부를지, 본인이 대답할지 판단 -> **Conditional edge** 
 
 # 실습
 https://github.com/Songwooseok123/LangGraph-Practice
