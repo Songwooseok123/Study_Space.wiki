@@ -145,17 +145,23 @@ LLM은 OOV 단어(사전에 없는 단어)를 처리하기 위해 서브워드 �
 
 <details>
 <summary><h3>셀프 어텐션에서 내적(dot product)은 어떤 역할을 하나요?</h3></summary>
+
 ![image](https://github.com/user-attachments/assets/a3e83026-a041-4a5c-9d24-c8bb44ac23d6)
+
 </details>
 
 <details>
 <summary><h3>언어 모델링에 왜 크로스 엔트로피 손실(Cross-Entropy Loss)을 사용하나요?</h3></summary>
+
 ![image](https://github.com/user-attachments/assets/db92dcf6-9f3e-40f2-a614-c011fe93e3a7)
+
 </details>
 
 <details>
 <summary><h3>LLM에서 임베딩(embedding)의 그래디언트는 어떻게 계산되나요?</h3></summary>
+
 ![image](https://github.com/user-attachments/assets/8ad71923-fcc9-4157-b2a4-383256e3493f)
+
 </details>
 
 <details>
@@ -170,22 +176,30 @@ LLM은 OOV 단어(사전에 없는 단어)를 처리하기 위해 서브워드 �
 
 <details>
 <summary><h3>KL 발산(KL divergence)이란 무엇이며, LLM에서 어떻게 사용되나요?</h3></summary>
+
 ![image](https://github.com/user-attachments/assets/f889639a-2920-4758-a4d2-5e69d288c20a)
+
 </details>
 
 <details>
 <summary><h3>ReLU 함수의 미분(derivative)은 무엇이며, 왜 중요한가요?</h3></summary>
+
 ![image](https://github.com/user-attachments/assets/7d673ae5-1d19-4a1d-9461-b2f7eabf6680)
+
 </details>
 
 <details>
 <summary><h3>연쇄법칙(chain rule)이 LLM의 경사 하강법(gradient descent)에 어떻게 적용되나요?</h3></summary>
+
 ![image](https://github.com/user-attachments/assets/8e60f505-383b-427e-9dfb-62bb9ae320aa)
+
 </details>
 
 <details>
 <summary><h3>트랜스포머에서 어텐션 점수(attention scores)는 어떻게 계산되나요?</h3></summary>
+
 ![image](https://github.com/user-attachments/assets/1dfe63ef-0e6c-4030-982f-e3b970d0e622)
+
 </details>
 
 <details>
