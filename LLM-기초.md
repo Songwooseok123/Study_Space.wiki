@@ -10,6 +10,9 @@
 대표적으로 BERT 모델이 이 방식을 사용합니다. 이 방법은 양방향 문맥 이해를 가능하게 하여, 문장 내 의미적 관계를 깊이 있게 파악할 수 있게 합니다.
 
 이런 사전학습 과정을 통해 LLM은 감정 분석이나 질문 응답 같은 다양한 자연어 처리 작업에 활용될 수 있는 기반 능력을 갖추게 됩니다.
+
+- BERT는 MLM + NSP 
+- GPT는 ARLM
 </details>
 
 <details>
@@ -109,8 +112,10 @@ LLM은 OOV 단어(사전에 없는 단어)를 처리하기 위해 서브워드 �
 <details>
 <summary><h3>NLP에서 생성 모델(generative)과 판별 모델(discriminative)의 차이는 무엇인가요?</h3></summary>
 생성 모델(Generative Model): GPT처럼 전체 확률 분포를 모델링하여 새로운 텍스트나 이미지를 생성합니다.
+- unsupervised, self-supervised
 
 판별 모델(Discriminative Model): BERT처럼 **조건부 확률(클래스를 구분하는 확률)**을 모델링하여 분류 작업에 사용됩니다.
+- supervised
 
 즉, 생성 모델은 창의적인 생성 작업(예: 텍스트 생성)에, 판별 모델은 정확한 판단(예: 감정 분석)에 각각 강점을 가집니다.
 </details>
