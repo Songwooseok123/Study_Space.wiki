@@ -22,9 +22,9 @@
 - [알고리즘](https://github.com/Songwooseok123/Study_Space/wiki/%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)
 - [[github 기존 repo에 파일이나 폴더 업로드 하는 방법]]
 - [추천시스템 스터디 (예정)](https://github.com/Songwooseok123/Study_Space/wiki/%EC%B6%94%EC%B2%9C%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%8A%A4%ED%84%B0%EB%94%94-(%EC%98%88%EC%A0%95))
-- [[머신러닝 기초 및 면접에서 나올 수 있는 질문]]
-- [[컴공 기초 및 면접에서 나올 수 있는 질문]]
-- [[Large Language Model (LLM) Interview Questions]]
+- [[ML 기초]]
+- [컴공 기초.](https://github.com/Songwooseok123/Study_Space/wiki/%EC%BB%B4%EA%B3%B5-%EA%B8%B0%EC%B4%88.)
+- [[LLM 기초]]
 
 - [[AI Agent 관련 기법 정리]]
 ### 2024
