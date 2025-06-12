@@ -130,3 +130,8 @@ Query <-> Chunk_from_document 비교
 ## Prompt caching
 - 반복적으로 사용되는 프롬프트를 서버에 저장하여, 이후 동일한 프롬프트가 다시 들어왔을 때 이를 빠르게 처리하는 기능
 - [anthropic 문서 참고](https://www.anthropic.com/news/contextual-retrieval)
+
+
+
+# 참고할 만한 자료
+https://velog.io/@euisuk-chung/%EC%84%9C%EA%B0%95%EB%8C%80-%EA%B8%B0%EC%88%A0%EA%B2%BD%EC%98%81%EC%A0%84%EB%AC%B8%EB%8C%80%ED%95%99%EC%9B%90-by-KT-DS-%EA%B9%80%EC%84%B1%EC%9A%B0-%EB%8B%A8%EC%9E%A5%EB%8B%98
