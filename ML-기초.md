@@ -59,7 +59,7 @@
 </details>
 
 <details>
-<summary><h3>batchNorm에대해서 설명해주세요</h3></summary>
+<summary><h3>batchNorm과 layerNorm에대해서 설명해주세요</h3></summary>
 “Batch Normalization은 학습 도중 각 층의 입력 분포가 너무 많이 바뀌지 않도록, 중간 결과를 정규화(Normalization)해서 학습을 안정화하고 속도를 높이는 기법입니다.”
 📌 왜 필요한가? (문제점: Internal Covariate Shift)
 딥러닝에서는 층이 많아지면, 앞 층의 출력이 계속 바뀌면서 뒷 층의 입력 분포도 계속 변함
@@ -82,6 +82,79 @@ Test 시:
 - 전체 학습 데이터에서 축적된 이동 평균을 사용
 
 - 미니배치에 따라 값이 달라지지 않도록 고정된 통계값 사용
+
+# 🧠 Batch Normalization vs Layer Normalization
+
+## 🔹 Batch Normalization (BN)
+
+### ✅ 작동 방식
+- **정규화 기준**: 배치 차원(Batch dimension)을 기준으로 각 feature(채널)를 정규화
+- CNN에서는 `(batch_size, channels, height, width)` 구조에서 **채널 단위**로 정규화
+- 수식 (1D 벡터 기준):
+
+  \[
+  \hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}
+  \]
+
+  - \( \mu_B, \sigma_B^2 \): 같은 feature에 대한 배치 평균/분산
+  - 이후 학습 가능한 scale (`γ`)과 shift (`β`) 적용
+
+### ✅ 장점
+- Gradient vanishing/exploding 완화
+- 학습 수렴 속도 향상
+- Regularization 효과 (dropout 유사 효과)
+
+### ❌ 한계점
+1. **배치 크기에 의존** → 작은 배치에서는 통계량이 불안정함
+2. **RNN, Transformer 등 순차 모델에 부적합**
+3. **온라인 학습(샘플 1개 단위)**에 적합하지 않음
+4. **추론 시(Moving average)** 통계량 유지 필요
+
+---
+
+## 🔹 Layer Normalization (LN)
+
+### ✅ 작동 방식
+- **정규화 기준**: 하나의 샘플 내부의 모든 feature를 정규화
+- 샘플 단위로 정규화 → 배치 크기와 무관
+- 수식:
+
+  \[
+  \hat{x} = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}}
+  \]
+
+  - \( \mu, \sigma^2 \): 샘플 내부의 feature 평균/분산
+
+### ✅ 장점
+- **배치 크기와 무관** → 배치=1이어도 안정적
+- **RNN, Transformer 등 순차 모델에 적합**
+- 테스트 시 별도 통계 유지 불필요
+
+### ❌ 단점
+- CNN에서는 공간 차원 정보를 무시하기 때문에 효과가 떨어짐
+
+---
+
+## 🔸 LayerNorm은 왜 등장했는가?
+
+- **BatchNorm은 순차 구조(RNN/Transformer)에 부적합**
+  - 시간 단계마다 통계 추정이 어렵고 부정확
+  - Self-attention 구조에는 global 정규화가 더 적합
+- → 그래서 **LayerNorm이 제안됨**
+
+Transformer 계열 모델(GPT, BERT 등)은 거의 항상 **LayerNorm**을 사용함.
+
+---
+
+## 🔚 요약 비교표
+
+| 항목             | BatchNorm                            | LayerNorm                             |
+|------------------|----------------------------------------|----------------------------------------|
+| 정규화 기준      | 배치 차원 (feature별 across batch)    | 샘플 차원 (feature 전체 across layer) |
+| 배치 크기 의존   | **O (의존함)**                        | **X (의존하지 않음)**                 |
+| 사용 환경        | CNN, 대규모 배치 학습                | RNN, Transformer, 작은 배치           |
+| 추론 시 통계     | Moving average 필요                   | 별도 통계 유지 불필요                 |
+| 대표 사용처      | ResNet, EfficientNet 등 CNN           | BERT, GPT, Transformer 등 NLP 모델    |
 
 
 </details>
