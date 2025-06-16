@@ -336,8 +336,21 @@ LLM은 트랜스포머 아키텍처, 대규모 데이터셋, 비지도 사전학
 </details>
 
 <details>
-<summary><h3>토크</h3></summary>
-ㅇ
+<summary><h3>문서 내 문장 하나의 TF-IDF 벡터 길이는?</h3></summary>
+
+- 문서 전체에서 중복 없는 단어(토큰)의 수와 같다. 
+- TF-IDF 는 문서 전체의 단어들을 기준으로 각 단어가 얼마나 중요한지를 숫자로 나타낸것.
+  - 문장 기준이 아님. 
+  - 즉 문서 전체에서 고유한 토큰들로 하나의 사전을 만들고, 그 단어들 각각에 대해 문장이 얼마나 그 단어를 자주 쓰는지 숫자로계산 한것 
+
+TF-IDF(term, document) = TF(term, document) × IDF(term)
+- TF(Term Frequency): 한 문서 내에서 특정 단어가 얼마나자주 등장하나 
+  - TF(term, document) = (그 단어의 등장 횟수) / (문서의 전체 단어 수)
+- IDF (Inverse Document Frequency): 전체 문서 집합 중, 특정 단어가 얼마나 드물게 등장하는가?
+  - IDF(term) = log(전체 문서 수 / (그 단어가 등장한 문서 수 + 1))
+
+![image](https://github.com/user-attachments/assets/8d67b441-2caa-439b-a24b-de7b7c264914)
+
 </details>
 
 <details>
