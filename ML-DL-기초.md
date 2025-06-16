@@ -1,4 +1,32 @@
 <details>
+<summary><h3>likelihood와 probability의 차이점</h3></summary>
+
+![image](https://github.com/user-attachments/assets/219b0722-b5cf-4d46-b395-e31514492dcc)
+
+위의 likelihood는 모수(즉, 모델의 파라미터)에 따라서 값이 달라질거임. 그래서 모수 추정 방법을 통해서 세타를 찾는거임.
+우도 최대화(MLE)를 사용해서 세타를 찾는 다면 !! -> 데이터를 가장 잘 설명하는 세타를 찾는 셈인거임. 
+
+</details>
+
+
+<details>
+<summary><h3>모수 추정 방법2가지</h3></summary>
+"모수추정이란 모집단의 분포를 가정하고, 그 분포를 설명하는 모수를 표본 데이터를 바탕으로 추정하는 과정입니다. 대표적인 방법은 최대우도추정(MLE)과 베이지안 추정입니다."
+
+![image](https://github.com/user-attachments/assets/26cc41d1-b235-472f-bc2f-dfd758321765)
+
+![image](https://github.com/user-attachments/assets/99632b2f-8744-4b40-bfc3-687cde615d41)
+
+![image](https://github.com/user-attachments/assets/4e8990d6-e843-46e9-bd59-7bfb5b691705)
+
+![image](https://github.com/user-attachments/assets/7003d1fe-fc4f-4f65-a849-96bc5b8e5bf5)
+
+![image](https://github.com/user-attachments/assets/769353ad-bb36-4e74-ad53-fb3c044b245d)
+
+
+</details>
+
+<details>
 <summary><h3>분류 문제 지표</h3></summary>
 
 클래스 불균형이 존재하기 때문에, 단순 accuracy보다는 `f1_score`가 더 좋은 지표라고 판단했습니다. 특히 `f1_macro`는 각 클래스의 f1을 동일 비중으로 평균내므로, 소수 클래스에 대한 성능도 반영됩니다. 실제로 `class_weight='balanced'`를 썼지만, 성능 향상이 미미하여 결국 f1을 중심으로 최적화를 진행했습니다.
@@ -11,6 +39,7 @@
 - macro-f1: f1-score의 산술 평균
     - 가중치 고려하지 않은 산술(일반) 평균이기 때문에 클래스가 적은 떠나는 사람에 대한 가중치와 남을 사람의 값을 똑같이 반영함
 </details>
+
 
 
 
@@ -145,22 +174,7 @@ BCE는 모델이 예측한 확률 y^\hat{y}y^가 실제 정답 yyy와 얼마나 
 "Bias는 모델이 얼마나 정답에서 벗어나는지를, Variance는 예측 결과가 데이터 샘플마다 얼마나 변동성이 큰지를 나타냅니다. 일반적으로 모델을 단순하게 만들면 Bias는 커지고 Variance는 줄어들고, 반대로 복잡하게 만들면 Bias는 줄고 Variance가 커지기 때문에 이 둘 사이의 균형을 맞추는 것이 중요합니다. 저는 이 개념을 기반으로, 모델 복잡도 조정이나 정규화, 교차검증 등을 통해 최적의 일반화 성능을 달성하려 노력합니다."
 </details>
 
-<details>
-<summary><h3>모수 추정 방법2가지</h3></summary>
-"모수추정이란 모집단의 분포를 가정하고, 그 분포를 설명하는 모수를 표본 데이터를 바탕으로 추정하는 과정입니다. 대표적인 방법은 최대우도추정(MLE)과 베이지안 추정입니다."
 
-![image](https://github.com/user-attachments/assets/26cc41d1-b235-472f-bc2f-dfd758321765)
-
-![image](https://github.com/user-attachments/assets/99632b2f-8744-4b40-bfc3-687cde615d41)
-
-![image](https://github.com/user-attachments/assets/4e8990d6-e843-46e9-bd59-7bfb5b691705)
-
-![image](https://github.com/user-attachments/assets/7003d1fe-fc4f-4f65-a849-96bc5b8e5bf5)
-
-![image](https://github.com/user-attachments/assets/769353ad-bb36-4e74-ad53-fb3c044b245d)
-
-
-</details>
 
 <details>
 <summary><h3>batchNorm과 layerNorm에대해서 설명해주세요</h3></summary>
