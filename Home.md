@@ -10,7 +10,7 @@
 - [[wandb을 활용한 학습 진행사항 확인]]
 - [[GPU 병렬화 기법]]
 - [[모델 Class 코드 내 헷갈렸던 init, super, 상속, optimizer 개념 적립]]
-- [[ML 기초]]
+- [[ML/DL 기초]]
 
 #### LLM 기초 
 - [[LLM 기초]]
