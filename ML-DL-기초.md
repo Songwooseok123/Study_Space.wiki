@@ -41,7 +41,14 @@
 </details>
 
 
+<details>
+<summary><h3>회귀 문제 지표</h3></summary>
 
+## mean square error
+![image](https://github.com/user-attachments/assets/7c048023-edd4-4979-8b1e-e27f992e65a8)
+
+
+</details>
 
 <details>
 <summary><h3>데이터가 불균형한 상태에서 softmax 활성화 함수와 cross-entropy loss를 사용할경우,문제점과 해결방법</h3></summary>
@@ -319,6 +326,7 @@ r이 작을수록 학습 파라미터 수가 작아져서 메모리 효율이 �
 
 ![image](https://github.com/user-attachments/assets/707b26e1-430e-4601-932c-04b40cceb568)
 
+![image](https://github.com/user-attachments/assets/653554c3-dc84-4db4-84d5-5fcdacba8824)
 
 </details>
 
