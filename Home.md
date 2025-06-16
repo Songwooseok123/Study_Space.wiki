@@ -17,9 +17,8 @@
 - [LLM 분산학습 구현 마스터](https://github.com/Songwooseok123/llm-finetuning-)
 - [[Tokenizer 만들기]]
 - [[llama 3 계열 모델 학습 시 발생했던 문제 해결]]
-- [[AI Agent 관련 기법 정리]]
 - [다중 도메인 대화 상태 추적(dialogue state tracking)_우석-비공개](https://github.com/WooseokSong2/upstage_?tab=readme-ov-file)
-- [카카오 LLM 카나나 개발 과정 상세 분석_우석- 비공개 처리](https://www.notion.so/5-13-17-00-llm-1c0837376b4780daa5bacfedf9b9d45a)
+- [카카오 LLM 카나나 개발 과정 상세 분석_우석_AI Agent(RAG + Function Callling)- 비공개 처리](https://www.notion.so/5-13-17-00-llm-1c0837376b4780daa5bacfedf9b9d45a)
 
 #### CS & 기타
 - [컴공 기초.](https://github.com/Songwooseok123/Study_Space/wiki/%EC%BB%B4%EA%B3%B5-%EA%B8%B0%EC%B4%88.)
