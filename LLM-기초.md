@@ -353,9 +353,14 @@ TF-IDF(term, document) = TF(term, document) × IDF(term)
 
 </details>
 
+
+-------------------------------------------------------------------------
+# 성능 지표 
 <details>
-<summary><h3>토크</h3></summary>
-ㅇ
+<summary><h3>Perplexity</h3></summary>
+
+![image](https://github.com/user-attachments/assets/49c717ea-ab73-49bb-adce-d8616a80a0df)
+
 </details>
 
 <details>
@@ -392,6 +397,9 @@ TF-IDF(term, document) = TF(term, document) × IDF(term)
 <summary><h3>토크</h3></summary>
 ㅇ
 </details>
+
+----------------------------------------------------------------------------------------------
+## PEFT 
 
 <details>
 <summary><h3>토크</h3></summary>
