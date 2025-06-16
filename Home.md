@@ -21,6 +21,7 @@
 
 #### CS & 기타
 - [컴공 기초.](https://github.com/Songwooseok123/Study_Space/wiki/%EC%BB%B4%EA%B3%B5-%EA%B8%B0%EC%B4%88.)
+- [코딩공부(Python, SQL)](https://github.com/Songwooseok123/coding_test?tab=readme-ov-file)
 - [[자료구조]]
 - [알고리즘](https://github.com/Songwooseok123/Study_Space/wiki/%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)
 - [[directory에 폴더 만들어서 list 저장하기]]
@@ -73,8 +74,6 @@
 ## 기타
 
 [[2023 opic AL 후기 및 복기]]
-
-[코딩공부(Python, SQL)](https://github.com/Songwooseok123/coding_test?tab=readme-ov-file)
 
 [[논문 작성 시 피드백 받은거 모음(사소한 거 잘 지키자)]]
 
