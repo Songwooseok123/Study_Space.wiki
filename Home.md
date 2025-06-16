@@ -19,7 +19,11 @@
 - [[llama 3 계열 모델 학습 시 발생했던 문제 해결]]
 - [다중 도메인 대화 상태 추적(dialogue state tracking)_우석-비공개](https://github.com/WooseokSong2/upstage_?tab=readme-ov-file)
 - [카카오 LLM 카나나 개발 과정 상세 분석_우석_AI Agent(RAG + Function Callling)- 비공개 처리](https://www.notion.so/5-13-17-00-llm-1c0837376b4780daa5bacfedf9b9d45a)
-
+- [내가 만든 llama2튜토리얼.pdf](https://github.com/Songwooseok123/Study_Space/files/14874398/llama2.pdf)
+- [p*** Tuning 정리한 자료.pdf](https://github.com/Songwooseok123/Study_Space/files/14874295/p--tuning.pdf)
+  - P-Tuning(AI-OPEN 2021)
+  - Prefix-Tuning(ACL 2021)
+  - Prompt-Tuning(EMNLP 2021)
 #### CS & 기타
 - [컴공 기초.](https://github.com/Songwooseok123/Study_Space/wiki/%EC%BB%B4%EA%B3%B5-%EA%B8%B0%EC%B4%88.)
 - [코딩공부(Python, SQL)](https://github.com/Songwooseok123/coding_test?tab=readme-ov-file)
