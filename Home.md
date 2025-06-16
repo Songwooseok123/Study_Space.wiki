@@ -1,32 +1,35 @@
 ## AI 스터디 & 논문 정리 & 내가 만든 발표 자료 
 
 ### 2025
-
+#### RAG
 - [LangGraph](https://github.com/Songwooseok123/Study_Space/wiki/LangGraph)
 - [[RAG 시스템 구축]]
-- [Large Language Models meet Collaborative Filtering: An Efficient All-round LLM-based Recommender System 논문리뷰](https://github.com/Songwooseok123/Study_Space/wiki/Large-Language-Models-meet-Collaborative-Filtering:-An-Efficient-All%E2%80%90round-LLM%E2%80%90based-Recommender-System-%EB%85%BC%EB%AC%B8%EB%A6%AC%EB%B7%B0)
+
+#### ML/DL 기초
 - [[PEFT LoRA 학습 시 랭크와 Alpha의 관계]] 
-- [LLM 분산학습 구현 마스터](https://github.com/Songwooseok123/llm-finetuning-)
 - [[wandb을 활용한 학습 진행사항 확인]]
-
 - [[GPU 병렬화 기법]]
-
 - [[모델 Class 코드 내 헷갈렸던 init, super, 상속, optimizer 개념 적립]]
+- [[ML 기초]]
 
+#### LLM 기초 
+- [[LLM 기초]]
+- [LLM 분산학습 구현 마스터](https://github.com/Songwooseok123/llm-finetuning-)
 - [[Tokenizer 만들기]]
-
 - [[llama 3 계열 모델 학습 시 발생했던 문제 해결]]
-- [[directory에 폴더 만들어서 list 저장하기]]
-- [[Python의 타입 힌트]]
+- [[AI Agent 관련 기법 정리]]
+
+#### CS & 기타
+- [컴공 기초.](https://github.com/Songwooseok123/Study_Space/wiki/%EC%BB%B4%EA%B3%B5-%EA%B8%B0%EC%B4%88.)
 - [[자료구조]]
 - [알고리즘](https://github.com/Songwooseok123/Study_Space/wiki/%EC%95%8C%EA%B3%A0%EB%A6%AC%EC%A6%98)
+- [[directory에 폴더 만들어서 list 저장하기]]
+- [[Python의 타입 힌트]]
 - [[github 기존 repo에 파일이나 폴더 업로드 하는 방법]]
-- [추천시스템 스터디 (예정)](https://github.com/Songwooseok123/Study_Space/wiki/%EC%B6%94%EC%B2%9C%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%8A%A4%ED%84%B0%EB%94%94-(%EC%98%88%EC%A0%95))
-- [[ML 기초]]
-- [컴공 기초.](https://github.com/Songwooseok123/Study_Space/wiki/%EC%BB%B4%EA%B3%B5-%EA%B8%B0%EC%B4%88.)
-- [[LLM 기초]]
 
-- [[AI Agent 관련 기법 정리]]
+#### 추천시스템
+- [추천시스템 스터디](https://github.com/Songwooseok123/Study_Space/wiki/%EC%B6%94%EC%B2%9C%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%8A%A4%ED%84%B0%EB%94%94)
+
 ### 2024
 - [내가 만든 llama2튜토리얼.pdf](https://github.com/Songwooseok123/Study_Space/files/14874398/llama2.pdf)
 - [p*** Tuning 정리한 자료.pdf](https://github.com/Songwooseok123/Study_Space/files/14874295/p--tuning.pdf)
