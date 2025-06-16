@@ -2,7 +2,7 @@
 
 ### 2025
 #### RAG
-- [LangGraph](https://github.com/Songwooseok123/Study_Space/wiki/LangGraph)
+- [LangGraph를 활용한 LLM 기반 다중 에이전트 프레임워크](https://github.com/Songwooseok123/Study_Space/wiki/LangGraph)
 - [[RAG 시스템 구축]]
 
 #### ML/DL
