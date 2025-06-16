@@ -691,7 +691,22 @@ print(model.get_cpds('S1'))
 </details>
 
 <details>
-<summary><h3>질문</h3></summary>
+<summary><h3>Casual Inference와 xai 의 차이점</h3></summary>
+
+[Casual Inference]
+
+- 인과 관계를 파악하는 것
+- 특정 feature가 결과에 영향을 주었는지(결과의 원인인지) 파악
+
+[XAI]
+
+- 결과를 낸 이유를 설명하는 것.
+
+예를 들어, 고양이 개 사진 분류 문제를 푼다고 가정했을 때, 모델이 데이터를 보고 '고양이'라는 판단을 내렸다.
+
+Casual Inference:  귀의 모양이 고양이라고 판단을 내리는데 영향을 끼첬을까?, 고양이 귀만 바꾸면 결과가 달라질까? 파악 하는 것
+XAI: 고양이라고 결정한 이유에 대해서 설명하는것-> Grad-cam 같은 방법으로 귀 부분에 색을 칠해서 시각적으로 보여준다던지...
+
 </details>
 
 
