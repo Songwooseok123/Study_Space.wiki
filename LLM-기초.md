@@ -1,20 +1,3 @@
-✅ FSDP 개념 정리
-
-FSDP는 PyTorch의 torch.distributed.fsdp에서 제공하는 모델 병렬화가 아니라,
-
-**전체 모델을 여러 GPU에 샤딩해서 메모리를 나누어 쓰는 데이터 병렬화 방식**입니다.
-
-1. 데이터 병렬화 기반
-
-각 GPU가 같은 모델을 일부만 저장함 (전체를 복사하지 않음 → 기존 DataParallel 대비 메모리 효율 ↑)
-
-모든 GPU가 같은 입력 배치의 서로 다른 샘플을 처리
-
-2. 샤딩 방식
-
-모델의 파라미터, 그라디언트, 옵티마이저 상태까지 모두 shard해서 GPU들 간에 분산 저장
-
-forward/backward 할 때 필요한 부분만 통신으로 모아서 계산 → memory footprint를 크게 줄임
 
 <details>
 <summary><h3>AI Agent와 Chatbot의 차이점</h3></summary>
