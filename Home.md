@@ -11,6 +11,7 @@
 - [[GPU 병렬화 기법]]
 - [[모델 Class 코드 내 헷갈렸던 init, super, 상속, optimizer 개념 적립]]
 - [[ML/DL 기초]]
+- diffusion model의 이미지/텍스트 생성에서의 활용
 
 #### LLM 
 - [[LLM 기초]]
