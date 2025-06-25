@@ -1,9 +1,10 @@
 ## AI 스터디 & 논문 정리 & 내가 만든 발표 자료 
 
 ### 2025
-#### RAG
+#### Prompt Engineering & RAG
 - [LangGraph를 활용한 LLM 기반 다중 에이전트 프레임워크](https://github.com/Songwooseok123/Study_Space/wiki/LangGraph)
 - [[RAG 시스템 구축]]
+- [[2025 Prompt Engineering]]
 
 #### ML/DL
 - [[PEFT LoRA 학습 시 랭크와 Alpha의 관계]] 
