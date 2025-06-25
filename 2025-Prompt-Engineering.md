@@ -12,3 +12,5 @@
 
 
  - 출처: [[프롬프트 강의] 2025년 현재 프롬프트 엔지니어링 흐름: Prompt Engineering Landscape](https://www.youtube.com/watch?v=_cxM-xRVVi4)
+
+### 2025년 7월 목표: 위의 기법들 중 2024, 2025 논문 5개만 읽어보자!! 
