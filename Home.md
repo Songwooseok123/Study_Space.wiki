@@ -26,7 +26,7 @@
   - P-Tuning(AI-OPEN 2021)
   - Prefix-Tuning(ACL 2021)
   - Prompt-Tuning(EMNLP 2021)
-- [[LLM 서비스화]]
+- [[LLM 서비스화 (AI Tools)]]
 
 #### CS & 기타
 - [컴공 기초.](https://github.com/Songwooseok123/Study_Space/wiki/%EC%BB%B4%EA%B3%B5-%EA%B8%B0%EC%B4%88.)
