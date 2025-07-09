@@ -7,16 +7,15 @@
 - [[2025 Prompt Engineering]]
 
 #### ML/DL
+- [[ML/DL 기초]]
 - [[PEFT LoRA 학습 시 랭크와 Alpha의 관계]] 
 - [[wandb을 활용한 학습 진행사항 확인]]
 - [[GPU 병렬화 기법]]
 - [[모델 Class 코드 내 헷갈렸던 init, super, 상속, optimizer 개념 적립]]
-- [[ML/DL 기초]]
 - diffusion model의 이미지/텍스트 생성에서의 활용
 
 #### LLM 
 - [[LLM 기초]]
-- [[LLM 서비스화]]
 - [LLM 분산학습 구현 마스터](https://github.com/Songwooseok123/llm-finetuning-)
 - [[Tokenizer 만들기]]
 - [[llama 3 계열 모델 학습 시 발생했던 문제 해결]]
@@ -27,6 +26,8 @@
   - P-Tuning(AI-OPEN 2021)
   - Prefix-Tuning(ACL 2021)
   - Prompt-Tuning(EMNLP 2021)
+- [[LLM 서비스화]]
+
 #### CS & 기타
 - [컴공 기초.](https://github.com/Songwooseok123/Study_Space/wiki/%EC%BB%B4%EA%B3%B5-%EA%B8%B0%EC%B4%88.)
 - [코딩공부(Python, SQL)](https://github.com/Songwooseok123/coding_test?tab=readme-ov-file)
