@@ -356,13 +356,7 @@ TF-IDF(term, document) = TF(term, document) × IDF(term)
 
 
 -------------------------------------------------------------------------
-# 성능 지표 
-<details>
-<summary><h3>Perplexity</h3></summary>
-
-![image](https://github.com/user-attachments/assets/49c717ea-ab73-49bb-adce-d8616a80a0df)
-
-</details>
+# 성능 지표
 
 <details>
 <summary><h3>LLM as judge 평가 방법</h3></summary>
@@ -370,10 +364,19 @@ TF-IDF(term, document) = TF(term, document) × IDF(term)
     - → 이것때문에 qwen이 생성한 걸 chatgpt한테 맡겼다고 하면 되겠당.
 - position bias: 응답 순서에 따른 결과 달라지는거
 </details>
+ 
+<details>
+<summary><h3>Perplexity</h3></summary>
+각 단어가 등장할 확률의 기하평균의 역수 → 높을 수록 안 좋음
+
+![image](https://github.com/user-attachments/assets/49c717ea-ab73-49bb-adce-d8616a80a0df)
+
+</details>
+
 
 <details>
-<summary><h3>토크</h3></summary>
-ㅇ
+<summary><h3>Dist-N</h3></summary>
+텍스트 생성의 다양성 평가 → 높을 수록 다양성 높음.
 </details>
 
 <details>
