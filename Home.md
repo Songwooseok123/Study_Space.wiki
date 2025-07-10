@@ -16,6 +16,7 @@
 
 #### LLM 
 - [[LLM 기초]]
+- [[LLM 심화]]
 - [LLM 분산학습 구현 마스터](https://github.com/Songwooseok123/llm-finetuning-)
 - [[Tokenizer 만들기]]
 - [[llama 3 계열 모델 학습 시 발생했던 문제 해결]]
