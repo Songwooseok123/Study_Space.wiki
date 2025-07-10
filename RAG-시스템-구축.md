@@ -104,6 +104,12 @@ Query <-> Chunk_from_document 비교
 - https://arxiv.org/abs/2410.15262
 - 내가 사용한 q2q 서치방법과 비슷
 
+### BM25 + 임베딩 모델 기반
+
+BM25는 0~무한대, 코사인 유사도는 -1~1의 점수가 나옴. -> 이걸 어떻게 결합하는지?
+- elastic search 쿼리에 retriever 방법 2개 입력하면, rrf 방법으로(순위기반으로) 결합
+- 직접 구현한다면, 두 점수 모두 0~1로 정규화한다음에, 가중 평균으로 할 거 같음.. 
+
 # Re-ranker
 - [Dongjin-kr/ko-reranker](https://www.google.com/url?q=https%3A%2F%2Fhuggingface.co%2FDongjin-kr%2Fko-reranker)
 
